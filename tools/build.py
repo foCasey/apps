@@ -3,6 +3,8 @@ import re
 import html as h
 from pathlib import Path
 
+from story import NAMES, SOUND, chat_html
+
 ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://focasey.github.io/apps'
 # 콘솔 > 내부 테스트 > 테스터 > 링크 복사. 비어 있으면 버튼 대신 "준비 중"이 나옴
@@ -23,7 +25,7 @@ APPS={
  priv='번역은 휴대폰 안에서 해요',pd='화면과 소리를 휴대폰 밖으로 보내지 않아요. 외부 AI 번역은 직접 고를 때만 써요.',
  need='안드로이드 8 이상, 64비트 휴대폰',extra='넷플릭스처럼 캡처를 막는 앱에서는 번역되지 않아요.',pkg='com.foCasey.livetranslator'),
 'notes':dict(name='foC 실시간노트',a='frog',bg='#d3f1e9',main='#0c7a6b',deep='#07473f',tint='#e9f8f4',
- line='회의를 녹음하고<br>받아 적고 번역까지',one='회의를 녹음하고 받아 적고 번역까지 해요',
+ cry='<p class="cry">개굴개굴 말고, 기록기록.</p>', line='회의를 녹음하고<br>받아 적고 번역까지',one='회의를 녹음하고 받아 적고 번역까지 해요',
  feats=[('녹음','한 번 누르면 녹음을 시작해요. 녹음은 휴대폰 안에만 저장돼요.','''<div class="tv note"><span class="rec"><i></i>녹음 중 12:04</span><span class="wave">'''+''.join(f'<i style="height:{h}px"></i>' for h in [12,26,40,20,48,34,18,42,28,14,36,22,10])+'''</span></div>'''),
   ('받아 적기','말하는 동안 글로 바뀌어요.','''<div class="tv note"><p>Let\'s move the meeting to Friday.</p><p>Friday works for me.</p><p class="now">I will send the</p></div>'''),
   ('번역','받아 적은 문장 아래에 우리말 번역이 나와요.','''<div class="tv note"><p>Let\'s move the meeting to Friday.<em>회의를 금요일로 옮기죠.</em></p><p>Friday works for me.<em>저는 금요일 괜찮아요.</em></p></div>''')],
@@ -61,6 +63,9 @@ PRIVACY_DATE = '2026년 12월 25일'
 TOUCH = '\n<link rel="apple-touch-icon" href="assets/foc-touch-180.png">'
 
 
+STORY = '\n<link rel="stylesheet" href="assets/story.css">'
+
+
 def head(title, desc, url, up, og, colors='', icon='bear'):
     """[up] = 이 페이지에서 맨 위 폴더로 가는 상대 경로. 미리보기 그림 주소는 절대 주소여야 카카오톡이 읽음"""
     return f'''<!DOCTYPE html>
@@ -80,7 +85,7 @@ def head(title, desc, url, up, og, colors='', icon='bear'):
 <meta property="og:image:height" content="800">
 <link rel="icon" href="{up}assets/{icon}-192.png">{TOUCH if icon == 'foc' else ''}
 <link rel="stylesheet" href="{up}assets/font/pretendard.css">
-<link rel="stylesheet" href="{up}assets/page.css">
+<link rel="stylesheet" href="{up}assets/page.css">{STORY if icon == 'foc' else ''}
 <style>:root{{{colors}}}</style>
 </head>
 <body>
@@ -103,15 +108,24 @@ def dance(svg):
     return svg[:i] + '<g class="d r">' + svg[i:].replace('</svg>', '</g></svg>')
 
 
-def family():
-    """첫 페이지의 춤추는 다섯 친구. (동물, x, y, 크기, 기울이는 쪽), 뒤에 있는 친구부터"""
-    faces = ''
-    for k, x, y, size, side in [('rabbit', 256, 128, .7, 'r'), ('cat', 544, 128, .7, 'l'), ('frog', 108, 176, .78, 'l'),
-                                ('penguin', 692, 176, .78, 'r'), ('bear', 400, 172, .84, 'l')]:
+def faces():
+    """동물마다 얼굴만"""
+    out = {}
+    for k in SOUND:
         svg = art(k)
         body = svg[FACE.search(svg).end():].replace('</svg>', '')
-        faces += f'<g transform="translate({x} {y}) scale({size})"><g class="d {side}">{body[:body.rindex("</g>")]}</g></g>'
-    return f'<svg viewBox="0 0 800 262" role="img" aria-label="춤추는 foC 다섯 친구">{faces}</svg>'
+        out[k] = body[:body.rindex('</g>')]
+    return out
+
+
+def family(face):
+    """첫 페이지의 춤추는 다섯 친구 (누르면 소리를 냄). (동물, x, y, 크기, 기울이는 쪽), 뒤에 있는 친구부터"""
+    out = ''
+    for k, x, y, size, side in [('rabbit', 256, 128, .7, 'r'), ('cat', 544, 128, .7, 'l'), ('frog', 108, 176, .78, 'l'),
+                                ('penguin', 692, 176, .78, 'r'), ('bear', 400, 172, .84, 'l')]:
+        out += (f'<g class="f" role="button" tabindex="0" aria-label="{NAMES[k]} 소리 듣기" data-k="{k}" data-s="{SOUND[k]}" data-x="{x}" '
+                f'transform="translate({x} {y}) scale({size})"><g class="j"><g class="d {side}">{face[k]}</g></g></g>')
+    return f'<div class="stage"><svg viewBox="0 0 800 262" role="group" aria-label="춤추는 foC 다섯 친구">{out}</svg></div>'
 
 
 def write(path, text):
@@ -125,7 +139,7 @@ for k, d in APPS.items():
     feats = '\n'.join(f'<article>{p}<h3>{t}</h3><p>{x}</p></article>' for t, x, p in d['feats'])
     join = (f'<a class="btn" href="{h.escape(JOIN[k])}">테스트 참여하기</a>' if JOIN[k]
             else '<p class="btn off">참여 링크 준비 중</p>')
-    write(f'{k}/index.html', head(d['name'], d['one'], f'{k}/', '../', k, colors, d['a']) + f'''<header><div class="t"><span class="tag">테스트 버전</span><p class="n">{d['name']}</p><h1>{d['line']}</h1><a class="btn" href="#join">테스트 참여하기</a></div><div class="art" aria-hidden="true">{art(d['a'])}</div></header>
+    write(f'{k}/index.html', head(d['name'], d['one'], f'{k}/', '../', k, colors, d['a']) + f'''<header><div class="t"><span class="tag">테스트 버전</span><p class="n">{d['name']}</p>{d.get('cry', '')}<h1>{d['line']}</h1><a class="btn" href="#join">테스트 참여하기</a></div><div class="art" aria-hidden="true">{art(d['a'])}</div></header>
 <main>
 <section class="f">
 {feats}
@@ -160,4 +174,5 @@ for k, d in SOON.items():
 
 links = '\n'.join(f'<a href="{k}/" style="background:{d["bg"]}"><img src="assets/{d["a"]}-192.png" alt=""><span><b>{d["name"]}</b>{d["one"]}</span></a>' for k, d in APPS.items())
 soon = '\n'.join(f'<a href="{k}/" style="background:{d["bg"]};--c:{d["deep"]}"><img src="assets/{k}-192.png" alt=""><b>{d["name"]}</b></a>' for k, d in SOON.items())
-write('index.html', head('foC 패밀리', '번역도 기록도 휴대폰 안에서 해요', '', '', 'family', icon='foc') + f'<div class="fam"><h1>foC 패밀리</h1><p>휴대폰 속 작은 친구들</p>{family()}</div>\n<main class="home">\n{links}\n<h2>앱 구상 중…</h2>\n<div class="trio">\n{soon}\n</div>\n</main>\n')
+FACES = faces()
+write('index.html', head('foC 패밀리', '번역도 기록도 휴대폰 안에서 해요', '', '', 'family', icon='foc') + f'<div class="fam"><h1>foC 패밀리</h1><p>휴대폰 속 작은 친구들</p><p class="hint">한번 눌러 보세요</p>{family(FACES)}</div>\n{chat_html(FACES)}\n<main class="home">\n{links}\n<h2>앱 구상 중…</h2>\n<div class="trio">\n{soon}\n</div>\n</main>\n<script src="assets/story.js"></script>\n')

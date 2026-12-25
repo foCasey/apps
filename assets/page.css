@@ -37,3 +37,4 @@ footer{background:#f3f4f7;padding:22px 20px;display:flex;flex-wrap:wrap;gap:6px 
 72%{transform:translateY(-4px) scale(1) rotate(calc(var(--t)*10deg))}88%{transform:scale(1.04,.95) rotate(0)}}
 @media(prefers-reduced-motion:reduce){.d{animation:none}}
 .fam{background:#ffe9a8;text-align:center;color:#1b1d2a;padding:34px 12px 0;overflow:hidden}.fam h1{font-size:38px}.fam p{font-size:18px;font-weight:600;margin-top:4px}.fam svg{display:block;width:min(100%,680px);margin:6px auto 0;overflow:visible}.home{padding-top:24px}
+.cry{font-size:19px;font-weight:800;color:var(--main);margin:2px 0 6px}

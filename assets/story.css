@@ -1,0 +1,17 @@
+/* 누르면 소리 내는 다섯 친구 */
+.stage{position:relative;width:min(100%,680px);margin:0 auto}.stage .f{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}.stage .f:focus-visible{filter:drop-shadow(0 0 7px #1b1d2a)}
+.fam .hint{font-size:14px;font-weight:500;opacity:.72;margin-top:2px}.fam svg{margin-top:40px}
+.pop{position:absolute;z-index:3;transform:translate(-50%,-100%);background:#fff;color:#1b1d2a;font-weight:800;font-size:19px;line-height:1.25;padding:8px 14px;border-radius:16px;white-space:nowrap;pointer-events:none;box-shadow:0 3px 0 #0002;animation:pop .22s cubic-bezier(.3,1.7,.5,1)}
+.pop.long{white-space:normal;width:184px;word-break:keep-all}
+@keyframes pop{from{transform:translate(-50%,-70%) scale(.4)}}
+/* 단톡방 */
+.chat{max-width:760px;margin:22px auto 0;padding:0 20px}.chat .top{display:flex;align-items:center;gap:6px;background:#2b2e42;color:#c9cce0;border-radius:22px 22px 0 0;padding:0 18px;height:54px;font-size:16px}.chat .top b{color:#fff}
+.chat button{margin-left:auto;font:600 14px/1 inherit;font-family:inherit;color:#fff;background:#4a4e6b;border:0;border-radius:12px;padding:9px 12px;cursor:pointer}
+#chat{list-style:none;margin:0;padding:14px 14px 18px;height:320px;overflow-y:auto;background:#eceef6;border-radius:0 0 22px 22px;overscroll-behavior:auto;cursor:pointer}
+.m{position:relative;padding-left:52px;margin-top:6px;min-height:20px}.m .av{position:absolute;left:0;top:2px;width:42px;height:42px;border-radius:15px;background:var(--b)}.m b{display:block;font-size:13px;color:#555a72;font-weight:600;margin-bottom:3px;padding-top:4px}
+.m span{display:inline-block;background:#fff;color:#1b1d2a;border-radius:5px 16px 16px 16px;padding:8px 13px;font-size:16px;line-height:1.4;word-break:keep-all;max-width:100%}
+.m.log span{background:#d3f1e9;color:#0c5847;font-weight:600}
+.frog{--b:#d3f1e9}.rabbit{--b:#ffe1ea}.bear{--b:#dfe5ff}.cat{--b:#ffecd6}.penguin{--b:#e9e2fb}
+.m.off{display:none}.m.in{animation:up .28s cubic-bezier(.3,1.4,.5,1)}@keyframes up{from{transform:translateY(14px) scale(.94);opacity:0}}
+.m.typing span{color:transparent;width:52px;height:38px;overflow:hidden;position:relative;white-space:nowrap}.m.typing span:after{content:"";position:absolute;left:14px;top:16px;width:6px;height:6px;border-radius:50%;background:#9aa0b8;box-shadow:9px 0 #9aa0b8,18px 0 #9aa0b8;animation:dots .7s infinite alternate}@keyframes dots{to{opacity:.3}}
+@media(prefers-reduced-motion:reduce){.m.in,.pop,.m.typing span:after{animation:none}}
