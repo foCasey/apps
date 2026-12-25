@@ -90,6 +90,26 @@ def art(animal):
     return svg[:svg.index('<g transform="translate(334 34)')] + '</svg>'
 
 
+FACE = re.compile(r'<g transform="translate\(200 [\d.]+\) scale\([\d.]+\)">')
+
+
+def dance(svg):
+    """맨 앞 동물만 춤추게 감쌈 (움직임은 page.css 의 .d)"""
+    i = FACE.search(svg).end()
+    return svg[:i] + '<g class="d r">' + svg[i:].replace('</svg>', '</g></svg>')
+
+
+def family():
+    """첫 페이지의 춤추는 다섯 친구. (동물, x, y, 크기, 기울이는 쪽), 뒤에 있는 친구부터"""
+    faces = ''
+    for k, x, y, size, side in [('rabbit', 256, 128, .7, 'r'), ('cat', 544, 128, .7, 'l'), ('frog', 108, 176, .78, 'l'),
+                                ('penguin', 692, 176, .78, 'r'), ('bear', 400, 172, .84, 'l')]:
+        svg = art(k)
+        body = svg[FACE.search(svg).end():].replace('</svg>', '')
+        faces += f'<g transform="translate({x} {y}) scale({size})"><g class="d {side}">{body[:body.rindex("</g>")]}</g></g>'
+    return f'<svg viewBox="0 0 800 262" role="img" aria-label="춤추는 foC 다섯 친구">{faces}</svg>'
+
+
 def write(path, text):
     f = ROOT / path
     f.parent.mkdir(parents=True, exist_ok=True)
@@ -131,9 +151,9 @@ for k, d in APPS.items():
 for k, d in SOON.items():
     colors = f"--bg:{d['bg']};--main:{d['main']};--deep:{d['deep']};--tint:{d['tint']}"
     page = head(f"foC {d['name']} · 앱 구상 중…", '어떤 앱이 될지 생각하고 있어요', f'{k}/', '../', k, colors, k).replace('<body>', '<body class="soon">')
-    write(f'{k}/index.html', page + f'''<header><div class="t"><span class="tag">앱 구상 중…</span><h1>어떤 앱이 될지<br>생각하고 있어요</h1><p class="say">정해지면 여기에서 알려 드릴게요.</p><a class="btn" href="../">다른 foC 앱 보기</a></div><div class="art" aria-hidden="true">{art(k)}</div></header>
+    write(f'{k}/index.html', page + f'''<header><div class="t"><span class="tag">앱 구상 중…</span><h1>어떤 앱이 될지<br>생각하고 있어요</h1><p class="say">정해지면 여기에서 알려 드릴게요.</p><a class="btn" href="../">다른 foC 앱 보기</a></div><div class="art" aria-hidden="true">{dance(art(k))}</div></header>
 ''')
 
 links = '\n'.join(f'<a href="{k}/" style="background:{d["bg"]}"><img src="assets/{d["a"]}-192.png" alt=""><span><b>{d["name"]}</b>{d["one"]}</span></a>' for k, d in APPS.items())
 soon = '\n'.join(f'<a href="{k}/" style="background:{d["bg"]};--c:{d["deep"]}"><img src="assets/{k}-192.png" alt=""><b>{d["name"]}</b></a>' for k, d in SOON.items())
-write('index.html', head('foC 패밀리', '번역도 기록도 휴대폰 안에서 해요', '', '', 'family') + f'<main class="home"><h1>foC 패밀리</h1>\n{links}\n<h2>앱 구상 중…</h2>\n<div class="trio">\n{soon}\n</div>\n</main>\n')
+write('index.html', head('foC 패밀리', '번역도 기록도 휴대폰 안에서 해요', '', '', 'family') + f'<div class="fam"><h1>foC 패밀리</h1><p>휴대폰 속 작은 친구들</p>{family()}</div>\n<main class="home">\n{links}\n<h2>앱 구상 중…</h2>\n<div class="trio">\n{soon}\n</div>\n</main>\n')
