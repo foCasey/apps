@@ -1,1 +1,13 @@
-# apps
+# foC 앱 소개 페이지
+
+foC 앱의 소개 · 설치 안내 · 개인정보처리방침. GitHub Pages 로 보여 준다: https://focasey.github.io/apps/
+
+| 페이지 | 주소 |
+|---|---|
+| foC 실시간번역 | `/translator/` , `/translator/privacy/` |
+| foC 실시간노트 | `/notes/` , `/notes/privacy/` |
+
+- **공개용 저장소다.** 앱 소스 · 키 · 연락처 · 개인 정보를 넣지 않는다.
+- HTML 은 `tools/build.py` 가 만든다. 글과 참여 링크(`JOIN`)를 거기서 고치고 `python3 tools/build.py` 를 돌린다. 모양은 `assets/page.css`.
+- 개인정보처리방침을 고치면 앱 안의 글도 함께 맞춘다.
+- 글꼴: [Pretendard](https://github.com/orioncactus/pretendard) (SIL Open Font License 1.1, 라이선스는 `assets/font/LICENSE.txt`)

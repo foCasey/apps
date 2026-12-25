@@ -1,0 +1,123 @@
+"""소개 페이지 만들기: `python3 tools/build.py` (저장소 맨 위에서). HTML 은 직접 고치지 않고 여기서 고친다."""
+import re
+import html as h
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = 'https://focasey.github.io/apps'
+# 콘솔 > 내부 테스트 > 테스터 > 링크 복사. 비어 있으면 버튼 대신 "준비 중"이 나옴
+JOIN = {'translator': '', 'notes': ''}
+CONTACT = 'Google Play 스토어의 개발자 연락처'
+# 정식 출시 때 '' 로 바꾸면 검색에 나옴
+NOINDEX = '<meta name="robots" content="noindex">'
+
+APPS={
+'translator':dict(name='foC 실시간번역',a='bear',bg='#dfe5ff',main='#3f5bdc',deep='#1c2a6e',tint='#eef1ff',
+ line='영상 자막과 말소리를<br>바로 우리말로',one='영상 자막과 말소리를 바로 우리말로 번역해요',
+ feats=[('자막번역','영상 위 자막에 상자를 맞추면 계속 읽어서 번역해요.','''<div class="tv"><i class="hill"></i><i class="sun"></i><b class="sub">See you tomorrow!</b><b class="win">내일 만나요!</b></div>'''),
+  ('음성번역','자막이 없는 영상은 소리를 듣고 번역해요.','''<div class="tv voice"><i class="hill"></i><span class="wave">'''+''.join(f'<i style="height:{h}px"></i>' for h in [10,20,34,22,44,30,16,38,26,12,30,18,8])+'''</span><b class="win">만나서 반가워요.</b></div>'''),
+  ('번역렌즈','카메라로 비추면 글자 자리에 번역과 발음이 떠요.','''<div class="tv lens"><span class="sign"><s>出口</s><em>출구<small>데구치</small></em></span></div>''')],
+ priv='번역은 휴대폰 안에서 해요',pd='화면과 소리를 휴대폰 밖으로 보내지 않아요. 외부 AI 번역은 직접 고를 때만 써요.',
+ need='안드로이드 8 이상, 64비트 휴대폰',extra='넷플릭스처럼 캡처를 막는 앱에서는 번역되지 않아요.',pkg='com.foCasey.livetranslator'),
+'notes':dict(name='foC 실시간노트',a='frog',bg='#d3f1e9',main='#0c7a6b',deep='#07473f',tint='#e9f8f4',
+ line='회의를 녹음하고<br>받아 적고 번역까지',one='회의를 녹음하고 받아 적고 번역까지 해요',
+ feats=[('녹음','한 번 누르면 녹음을 시작해요. 녹음은 휴대폰 안에만 저장돼요.','''<div class="tv note"><span class="rec"><i></i>녹음 중 12:04</span><span class="wave">'''+''.join(f'<i style="height:{h}px"></i>' for h in [12,26,40,20,48,34,18,42,28,14,36,22,10])+'''</span></div>'''),
+  ('받아 적기','말하는 동안 글로 바뀌어요.','''<div class="tv note"><p>Let\'s move the meeting to Friday.</p><p>Friday works for me.</p><p class="now">I will send the</p></div>'''),
+  ('번역','받아 적은 문장 아래에 우리말 번역이 나와요.','''<div class="tv note"><p>Let\'s move the meeting to Friday.<em>회의를 금요일로 옮기죠.</em></p><p>Friday works for me.<em>저는 금요일 괜찮아요.</em></p></div>''')],
+ priv='녹음과 글은 휴대폰 안에만 있어요',pd='녹음, 받아 적기, 번역을 모두 휴대폰 안에서 해요. 인터넷은 언어 팩과 AI 모델을 받을 때만 써요.',
+ need='안드로이드 13 이상, 64비트 휴대폰',extra='녹음하기 전에 함께 있는 분들께 먼저 알려 주세요.',pkg='com.foCasey.livenotes')}
+
+MLKIT = '번역{}에 쓰는 Google ML Kit이 기기 정보, 앱 정보, 성능과 오류 같은 사용 정보를 Google에 보낼 수 있습니다. {} 들어가지 않습니다.'
+PRIVACY = {
+'translator': ('화면, 소리, 카메라 내용을 개발자에게 보내지 않습니다. 회원가입과 광고가 없습니다.', [
+ ('화면 · 소리 · 카메라', ['번역 중 캡처한 화면, 영상 소리, 번역렌즈의 카메라 화면과 사용자가 고른 사진은 휴대폰 안에서만 글자로 바꾸고 번역합니다.',
+   '이것들과 받아 적은 글자는 저장하거나 밖으로 보내지 않습니다. 단, 아래 2번의 외부 AI를 직접 고르면 글자가 그 회사로 전송됩니다.']),
+ ('외부 AI 번역 엔진 (사용자가 고를 때만)', ['"번역 엔진"에서 DeepL, LG K-엑사원, 업스테이지 솔라, ChatGPT, Claude를 고르면, 자막 · 대사 글자(원문)가 그 회사 서버로 전송되어 번역됩니다.',
+   '이때 정보 처리는 각 회사의 개인정보처리방침을 따릅니다.', '기본값인 "휴대폰 AI"와 "기본 번역"은 휴대폰 안에서만 동작합니다.']),
+ ('휴대폰에 저장하는 정보', ['앱 설정, 용어집, 사용자가 입력한 API 키를 휴대폰 안에만 저장합니다.', 'API 키는 안드로이드 키 저장소로 암호화해 둡니다.', '앱을 지우면 함께 지워집니다.']),
+ ('내려받기와 외부 서비스', ['처음 사용할 때 번역 · 음성 인식 모델과 언어 팩을 Hugging Face, Google 서버에서 내려받습니다. 이때 IP 주소 등 통신 정보가 전달될 수 있습니다.',
+   MLKIT.format('과 글자 인식', '캡처한 화면과 번역한 글은')]),
+ ('의견 보내기 (사용자가 보낼 때만)', ['사용자가 적은 글과 휴대폰 모델, 안드로이드 버전, 앱 버전이 사용자가 고른 앱(메일 등)으로 전달됩니다.', '자막, 소리, 번역한 글은 함께 보내지 않습니다.']),
+ ('권한과 사용 목적', ['다른 앱 위에 표시: 영상 위에 번역 창을 띄우기 위해', '화면 공유(캡처): 자막 글자를 읽거나 영상 소리를 듣기 위해', '마이크(오디오 녹음): 영상에서 나오는 소리를 듣기 위해 (주변 소리를 녹음하지 않음)',
+   '카메라: 번역렌즈에서 외국어 글자를 비춰 읽기 위해 (번역렌즈를 처음 쓸 때만 물어봄)', '사진 선택: 사용자가 고른 사진 한 장의 글자를 읽기 위해 (갤러리 전체에 접근하지 않음)', '알림: 번역 중 상태와 모델 받기 진행을 보여 주기 위해'])]),
+'notes': ('녹음과 글을 개발자에게 보내지 않습니다. 회원가입과 광고가 없습니다.', [
+ ('녹음과 글', ['마이크로 녹음한 소리를 휴대폰 안에서 글로 바꾸고 번역합니다.', '녹음, 받아 적은 글, 번역은 휴대폰 안의 앱 저장 공간에만 저장합니다.', '다른 사람의 말을 녹음할 때는 먼저 알리고 동의를 받아 주세요.']),
+ ('보관과 삭제', ['앱에서 회의를 삭제하면 녹음과 글이 함께 지워집니다. 앱을 지우면 모두 지워집니다.', '"다운로드 폴더로 저장"한 파일은 앱을 지워도 남으니 직접 지워야 합니다.']),
+ ('내려받기와 외부 서비스', ['번역 모델과 언어 팩을 Hugging Face, Google 서버에서 받습니다. 이때 IP 주소 등 통신 정보가 전달될 수 있습니다.', MLKIT.format('', '녹음과 번역한 글은')]),
+ ('권한과 사용 목적', ['마이크: 녹음하고 받아 적기 위해', '알림: 녹음 상태와 내려받기 진행을 보여 주기 위해'])])}
+PRIVACY_DATE = '2026년 12월 25일'
+
+
+def head(title, desc, url, up, og, colors='', icon='bear'):
+    """[up] = 이 페이지에서 맨 위 폴더로 가는 상대 경로. 미리보기 그림 주소는 절대 주소여야 카카오톡이 읽음"""
+    return f'''<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+{NOINDEX}
+<meta property="og:type" content="website">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{SITE}/{url}">
+<meta property="og:image" content="{SITE}/assets/og-{og}.png">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="800">
+<link rel="icon" href="{up}assets/{icon}-192.png">
+<link rel="stylesheet" href="{up}assets/font/pretendard.css">
+<link rel="stylesheet" href="{up}assets/page.css">
+<style>:root{{{colors}}}</style>
+</head>
+<body>
+'''
+
+
+def art(animal):
+    """아이콘에서 배경 네모와 오른쪽 위 foC 글자를 빼고 동물만"""
+    svg = (ROOT / f'assets/{animal}.svg').read_text().replace(' width="1024" height="1024"', '')
+    svg = re.sub(r'<path d="M0 0 H400 V400 H0 Z"[^>]*/>', '', svg, count=1)
+    return svg[:svg.index('<g transform="translate(334 34)')] + '</svg>'
+
+
+def write(path, text):
+    f = ROOT / path
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(text + '</body>\n</html>\n', encoding='utf-8')
+
+
+for k, d in APPS.items():
+    colors = f"--bg:{d['bg']};--main:{d['main']};--deep:{d['deep']};--tint:{d['tint']}"
+    feats = '\n'.join(f'<article>{p}<h3>{t}</h3><p>{x}</p></article>' for t, x, p in d['feats'])
+    join = (f'<a class="btn" href="{h.escape(JOIN[k])}">테스트 참여하기</a>' if JOIN[k]
+            else '<p class="btn off">참여 링크 준비 중</p>')
+    write(f'{k}/index.html', head(d['name'], d['one'], f'{k}/', '../', k, colors, d['a']) + f'''<header><div class="t"><span class="tag">테스트 버전</span><p class="n">{d['name']}</p><h1>{d['line']}</h1><a class="btn" href="#join">테스트 참여하기</a></div><div class="art" aria-hidden="true">{art(d['a'])}</div></header>
+<main>
+<section class="f">
+{feats}
+</section>
+<section class="p"><h2>{d['priv']}</h2><p>{d['pd']}</p></section>
+<section class="j" id="join"><h2>설치 방법</h2><ol>
+<li><b>이메일 알려 주기</b><span>플레이 스토어에서 쓰는 구글 계정을 초대한 분께 알려 주세요. 이미 알려 주셨으면 다음으로 가세요.</span></li>
+<li><b>초대 수락하기</b><span>아래 버튼을 누르고 같은 계정으로 로그인한 뒤 초대를 수락해 주세요.</span></li>
+<li><b>플레이 스토어에서 설치하기</b><span>처음 켤 때 AI 모델(약 1.1GB)을 받으니 와이파이에서 해 주세요.</span></li></ol>
+{join}
+<dl><dt>필요한 휴대폰</dt><dd>{d['need']}</dd><dt>스토어에 보이는 이름</dt><dd>검토 전에는 <span class="k">{d['pkg']}</span> 로 보일 수 있어요. 맞는 앱이에요.</dd><dt>알아 두세요</dt><dd>{d['extra']}</dd></dl></section>
+</main>
+<footer><a href="privacy/">개인정보처리방침</a><span>문의: {CONTACT}</span><span>foCasey</span></footer>
+''')
+    intro, parts = PRIVACY[k]
+    parts = parts + [('어린이', ['앱은 어린이의 정보를 따로 수집하지 않습니다.']),
+                     ('변경과 문의', ['이 방침이 바뀌면 이 페이지와 앱 업데이트로 알립니다.', f'문의: {CONTACT}'])]
+    body = '\n'.join(f'<h2>{i}. {t}</h2>\n<ul>' + ''.join(f'<li>{x}</li>' for x in xs) + '</ul>' for i, (t, xs) in enumerate(parts, 1))
+    title = f"{d['name']} 개인정보처리방침"
+    write(f'{k}/privacy/index.html', head(title, d['priv'], f'{k}/privacy/', '../../', k, colors, d['a']) + f'''<main class="doc"><a href="../">{d['name']}</a>
+<h1>개인정보처리방침</h1><p>시행일: {PRIVACY_DATE}</p>
+<p>{d['name']}(이하 "앱")은 {intro}</p>
+{body}
+</main>
+''')
+
+links = '\n'.join(f'<a href="{k}/" style="background:{d["bg"]}"><img src="assets/{d["a"]}-192.png" alt=""><span><b>{d["name"]}</b>{d["one"]}</span></a>' for k, d in APPS.items())
+write('index.html', head('foC 앱', '번역과 기록을 휴대폰 안에서 하는 foC 앱', '', '', 'translator') + f'<main class="home"><h1>foC 앱</h1>\n{links}\n</main>\n')
