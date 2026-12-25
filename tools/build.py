@@ -57,6 +57,10 @@ PRIVACY = {
 PRIVACY_DATE = '2026년 12월 25일'
 
 
+# 첫 페이지를 휴대폰 홈 화면에 추가할 때 쓰는 아이콘 (모서리는 휴대폰이 둥글림)
+TOUCH = '\n<link rel="apple-touch-icon" href="assets/foc-touch-180.png">'
+
+
 def head(title, desc, url, up, og, colors='', icon='bear'):
     """[up] = 이 페이지에서 맨 위 폴더로 가는 상대 경로. 미리보기 그림 주소는 절대 주소여야 카카오톡이 읽음"""
     return f'''<!DOCTYPE html>
@@ -74,7 +78,7 @@ def head(title, desc, url, up, og, colors='', icon='bear'):
 <meta property="og:image" content="{SITE}/assets/og-{og}.png">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="800">
-<link rel="icon" href="{up}assets/{icon}-192.png">
+<link rel="icon" href="{up}assets/{icon}-192.png">{TOUCH if icon == 'foc' else ''}
 <link rel="stylesheet" href="{up}assets/font/pretendard.css">
 <link rel="stylesheet" href="{up}assets/page.css">
 <style>:root{{{colors}}}</style>
@@ -156,4 +160,4 @@ for k, d in SOON.items():
 
 links = '\n'.join(f'<a href="{k}/" style="background:{d["bg"]}"><img src="assets/{d["a"]}-192.png" alt=""><span><b>{d["name"]}</b>{d["one"]}</span></a>' for k, d in APPS.items())
 soon = '\n'.join(f'<a href="{k}/" style="background:{d["bg"]};--c:{d["deep"]}"><img src="assets/{k}-192.png" alt=""><b>{d["name"]}</b></a>' for k, d in SOON.items())
-write('index.html', head('foC 패밀리', '번역도 기록도 휴대폰 안에서 해요', '', '', 'family') + f'<div class="fam"><h1>foC 패밀리</h1><p>휴대폰 속 작은 친구들</p>{family()}</div>\n<main class="home">\n{links}\n<h2>앱 구상 중…</h2>\n<div class="trio">\n{soon}\n</div>\n</main>\n')
+write('index.html', head('foC 패밀리', '번역도 기록도 휴대폰 안에서 해요', '', '', 'family', icon='foc') + f'<div class="fam"><h1>foC 패밀리</h1><p>휴대폰 속 작은 친구들</p>{family()}</div>\n<main class="home">\n{links}\n<h2>앱 구상 중…</h2>\n<div class="trio">\n{soon}\n</div>\n</main>\n')
