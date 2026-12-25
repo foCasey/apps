@@ -3,6 +3,7 @@ import json
 
 BEAR = [('거의 다 왔어', '이제 씻으려고'), ('언제 밥 한번 먹자', '안녕히 가세요'), ('편하게 말해 봐', '말하지 마'),
         ('네, 이해했습니다', '처음부터 다시요'), ('별일 아니야', '큰일 났어'), ('금방 끝나', '오늘은 안 끝나')]
+BEAR_PEEK = ['뭐라곰?', '왜 자꾸 눌러', '…봤어?', '못 본 걸로 해 줘']   # 세 번째에 선글라스가 내려감
 FROG = {
     'hello': '손님 오심', 'fast': '빠르게 내리심. 안 읽으신 듯', 'back': '다시 올라오심. 역시', 'look': '참여 버튼을 보기만 하심',
     'join': '드디어 누르심! 기록기록!', 'still': '가만히 계심. 저도 가만히 있음', 'away': '잠깐 나갔다 오심. 어디 다녀오셨는지는 안 물음',
@@ -20,6 +21,16 @@ PENGUIN = {
            ('특기는요?', '미끄러지기입니다. 면접에서도 자주 합니다')],
     'end': '두근두근… 내일 또 오겠습니다!',
 }
+
+
+def bear_parts(svg):
+    """곰만: 선글라스를 따로 묶고, 그 아래에 밤새운 눈을 그려 둠"""
+    i = svg.index('<path d="M-70 -34')
+    j = svg.index('/>', i) + 2
+    eyes = ''.join(f'<g transform="translate({x} -14)"><ellipse cy="7" rx="28" ry="23" fill="#3448b8"/><circle r="20" fill="#fff"/>'
+                   '<path d="M-17 4 l7 -2 M-15 10 l6 -5 M17 4 l-7 -2 M15 10 l-6 -5" stroke="#e2606a" stroke-width="2" fill="none"/><circle cy="5" r="8" fill="#2b2233"/>'
+                   '<path d="M-22 1 A22 22 0 0 1 22 1 Z" fill="#4f6bed"/><path d="M-22 1 H22" stroke="#2b2233" stroke-width="5" stroke-linecap="round"/></g>' for x in (-38, 38))
+    return svg[:i] + f'<g class="tired">{eyes}</g>' + svg[j:].replace('</svg>', '') .replace('</g>', f'<g class="shade">{svg[i:j]}</g></g>', 1) + '</svg>'
 
 
 def data(x):

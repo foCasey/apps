@@ -97,5 +97,26 @@
     },
   };
   run[kind]();
+
+  const face = $('.big .face');                              // 앱 페이지의 큰 얼굴
+  if (face) {
+    const pop = $('.talk-big'), art = $('.art.big');
+    let n = 0, hide, back;
+    const pipe = t => {
+      pop.hidden = false; pop.textContent = t; pop.classList.toggle('long', t.length > 14);
+      pop.style.top = Math.max(face.getBoundingClientRect().top - art.getBoundingClientRect().top - 12, pop.offsetHeight - 6) + 'px';
+      pop.style.animation = 'none'; void pop.offsetWidth; pop.style.animation = '';
+      clearTimeout(hide); hide = setTimeout(() => { pop.hidden = true; if (kind === 'frog') n = 0; }, 2000);
+    };
+    const poke = () => {
+      if (kind === 'frog') { n = Math.min(n + 1, 4); pipe('기록기록' + ' 기록기록'.repeat(n - 1) + '!'); hop(face, 14); return; }
+      if (face.classList.contains('peek')) return;
+      if (n < 2) { pipe(data.peek[n++]); hop(face, 14); return; }
+      n = 0; face.classList.add('peek'); pipe(data.peek[2]); clearTimeout(back);
+      back = setTimeout(() => { face.classList.remove('peek'); pipe(data.peek[3]); }, 2300);
+    };
+    face.addEventListener('click', poke);
+    if (!calm) setTimeout(() => { if (!n && scrollY < 100) { hop(face, 14); pipe(kind === 'frog' ? '기록기록!' : data.peek[0]); } }, 1800);   // 누를 수 있다고 한 번 알려 줌
+  }
   if (animal) { place(); addEventListener('resize', place); document.fonts?.ready.then(place); }
 })();

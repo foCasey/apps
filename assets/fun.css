@@ -15,3 +15,9 @@
 @media(prefers-reduced-motion:reduce){.talk.bump,.soon .pop.bump,#note,.turn,.asleep .d{animation:none}}
 .soon .pop{text-wrap:balance}.soon .art{width:min(100%,560px,56vh);width:min(100%,560px,56svh)}.ask:has(+.end[hidden]){min-height:98px;align-content:start}.ask button[hidden]{display:none}.paper{padding-top:44px}
 @media(max-height:700px){.soon header{padding-top:26px}.soon h1{font-size:31px}.soon .say{margin-top:6px;font-size:16px}.soon .keys{margin-top:12px}.soon .more{margin-top:10px}.soon .art{margin-top:66px}}
+/* 앱 페이지의 큰 얼굴 */
+.art.big{position:relative}.big .face{cursor:pointer;transform-box:fill-box;transform-origin:50% 100%;-webkit-tap-highlight-color:transparent}.big .pop{margin:0;left:50%;text-align:center;font-size:21px}.big .pop[hidden]{display:none}.big .pop:after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-9px;border:9px solid transparent;border-bottom:0;border-top-color:#fff}
+.tired{visibility:hidden}.shade{transition:transform .35s cubic-bezier(.4,1.4,.5,1)}.peek .tired{visibility:visible}.peek .shade{transform:translateY(42px) rotate(-7deg)}.big .peek{transform:translateY(-34px)}header{overflow:clip}
+.j li .tip{display:block;grid-column:2;margin-top:8px;background:var(--tint);border-radius:12px;padding:10px 12px;font-size:15px}.j li .tip b{font-size:15px;color:var(--deep)}
+.gang{display:block;text-align:center;background:#ffe9a8;color:#1b1d2a;text-decoration:none;padding:26px 20px 28px}.gang span{display:flex;justify-content:center}.gang svg{width:62px;margin:0 -4px;overflow:visible}.gang b{display:block;font-size:20px;margin-top:10px;text-decoration:underline;text-underline-offset:5px}
+@media(prefers-reduced-motion:reduce){.shade{transition:none}}

@@ -30,7 +30,7 @@ def chat_html(faces):
         rows += f'<li class="m {who}{log}">{face}<span>{text}</span></li>\n'
         before = who
     return f'''<svg width="0" height="0" style="position:absolute" aria-hidden="true">{symbols}</svg>
-<section class="chat" aria-label="foC 패밀리 단톡방"><div class="top"><b>foC 패밀리</b> 5<button type="button" id="again" hidden>다시 보기</button></div>
+<section class="chat" id="talk" aria-label="foC 패밀리 단톡방"><div class="top"><b>foC 패밀리</b> 5<button type="button" id="again" hidden>다시 보기</button></div>
 <ol id="chat">
 {rows}</ol></section>
 '''

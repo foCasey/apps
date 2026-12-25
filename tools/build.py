@@ -30,7 +30,7 @@ APPS={
  feats=[('녹음','한 번 누르면 녹음을 시작해요. 녹음은 휴대폰 안에만 저장돼요.','''<div class="tv note"><span class="rec"><i></i>녹음 중 12:04</span><span class="wave">'''+''.join(f'<i style="height:{h}px"></i>' for h in [12,26,40,20,48,34,18,42,28,14,36,22,10])+'''</span></div>'''),
   ('받아 적기','말하는 동안 글로 바뀌어요.','''<div class="tv note"><p>Let\'s move the meeting to Friday.</p><p>Friday works for me.</p><p class="now">I will send the</p></div>'''),
   ('번역','받아 적은 문장 아래에 우리말 번역이 나와요.','''<div class="tv note"><p>Let\'s move the meeting to Friday.<em>회의를 금요일로 옮기죠.</em></p><p>Friday works for me.<em>저는 금요일 괜찮아요.</em></p></div>''')],
- priv='녹음과 글은 휴대폰 안에만 있어요',pd='녹음, 받아 적기, 번역을 모두 휴대폰 안에서 해요. 인터넷은 언어 팩과 AI 모델을 받을 때만 써요.',
+ priv='녹음과 글은 휴대폰 안에만 있어요',pd='녹음, 받아 적기, 번역을 모두 휴대폰 안에서 해요. 인터넷은 주로 언어 팩과 AI 모델을 받을 때 써요. 구글 번역 도구가 오류 같은 사용 정보를 보낼 수 있지만, 녹음과 글은 들어가지 않아요.',
  need='안드로이드 13 이상, 64비트 휴대폰',extra='녹음하기 전에 함께 있는 분들께 먼저 알려 주세요.',pkg='com.foCasey.livenotes')}
 
 # 아직 정해지지 않은 앱: 동물만 먼저 보여 줌. 앱이 정해지면 APPS 로 옮김
@@ -133,18 +133,25 @@ FACES = faces()
 FUN_CSS = '<link rel="stylesheet" href="../assets/fun.css">\n</head>'
 
 
+def big(k):
+    """앱 페이지의 큰 얼굴: 누르면 반응함"""
+    svg = fun.bear_parts(art(k)) if k == 'bear' else art(k)
+    return dance(svg).replace('<g class="d r">', '<g class="face">')
+
+
 def write(path, text):
     f = ROOT / path
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(text + '</body>\n</html>\n', encoding='utf-8')
 
 
+gang = ''.join(f'<svg viewBox="-128 -128 256 236" aria-hidden="true">{FACES[x]}</svg>' for x in ('frog', 'rabbit', 'bear', 'cat', 'penguin'))
 for k, d in APPS.items():
     colors = f"--bg:{d['bg']};--main:{d['main']};--deep:{d['deep']};--tint:{d['tint']}"
     feats = '\n'.join(f'<article>{p}<h3>{t}</h3><p>{x}</p></article>' for t, x, p in d['feats'])
     join = (f'<a class="btn" href="{h.escape(JOIN[k])}">테스트 참여하기</a>' if JOIN[k]
             else '<p class="btn off">참여 링크 준비 중</p>')
-    write(f'{k}/index.html', head(d['name'], d['one'], f'{k}/', '../', k, colors, d['a']).replace('</head>', FUN_CSS).replace('<body>', f'<body data-fun="{d["a"]}">') + f'''<header><div class="t"><span class="tag">테스트 버전</span><p class="n">{d['name']}</p>{d.get('cry', '')}<h1>{d['line']}</h1><a class="btn" href="#join">테스트 참여하기</a></div><div class="art" aria-hidden="true">{art(d['a'])}</div></header>
+    write(f'{k}/index.html', head(d['name'], d['one'], f'{k}/', '../', k, colors, d['a']).replace('</head>', STORY.strip().replace('assets/', '../assets/') + '\n' + FUN_CSS).replace('<body>', f'<body data-fun="{d["a"]}">') + f'''<header><div class="t"><span class="tag">테스트 버전</span><p class="n">{d['name']}</p>{d.get('cry', '')}<h1>{d['line']}</h1><a class="btn" href="#join">테스트 참여하기</a></div><div class="art big" aria-hidden="true"><p class="pop talk-big" hidden></p>{big(d['a'])}</div></header>
 <main>
 <section class="f">
 {feats}
@@ -152,13 +159,14 @@ for k, d in APPS.items():
 <section class="p"><h2>{d['priv']}</h2><p>{d['pd']}</p></section>
 <section class="j" id="join"><h2>설치 방법</h2><ol>
 <li><b>이메일 알려 주기</b><span>플레이 스토어에서 쓰는 구글 계정을 초대한 분께 알려 주세요. 이미 알려 주셨으면 다음으로 가세요.</span></li>
-<li><b>초대 수락하기</b><span>아래 버튼을 누르고 같은 계정으로 로그인한 뒤 초대를 수락해 주세요.</span></li>
+<li><b>초대 수락하기</b><span>아래 버튼을 누르고 같은 계정으로 로그인한 뒤 초대를 수락해 주세요.</span><span class="tip"><b>구글 계정이 여러 개라면</b> 플레이 스토어와 크롬이 같은 계정인지 봐 주세요. 다르면 “항목을 찾을 수 없습니다”가 나올 수 있어요.</span></li>
 <li><b>플레이 스토어에서 설치하기</b><span>처음 켤 때 AI 모델(약 1.1GB)을 받으니 와이파이에서 해 주세요.</span></li></ol>
 {join}
 <dl><dt>필요한 휴대폰</dt><dd>{d['need']}</dd><dt>스토어에 보이는 이름</dt><dd>검토 전에는 <span class="k">{d['pkg']}</span> 로 보일 수 있어요. 맞는 앱이에요.</dd><dt>알아 두세요</dt><dd>{d['extra']}</dd></dl></section>
 {getattr(fun, d['a'])(FACES[d['a']])}</main>
+<a class="gang" href="../#talk"><span>{gang}</span><b>얘네 단톡방 구경하기</b></a>
 <footer><a href="privacy/">개인정보처리방침</a><span>문의: {CONTACT}</span><span>foCasey</span></footer>
-{fun.data(fun.FROG if d['a'] == 'frog' else {})}''')
+{fun.data(fun.FROG if d['a'] == 'frog' else {'peek': fun.BEAR_PEEK})}''')
     intro, parts = PRIVACY[k]
     parts = parts + [('어린이', ['앱은 어린이의 정보를 따로 수집하지 않습니다.']),
                      ('변경과 문의', ['이 방침이 바뀌면 이 페이지와 앱 업데이트로 알립니다.', f'문의: {CONTACT}'])]
