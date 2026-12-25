@@ -27,7 +27,26 @@
     f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cry(f); } });
   });
 
-  const box = document.getElementById('chat'), again = document.getElementById('again'), rows = [...box.children];
+  // 단톡방: 보는 사람의 시계에 맞는 대화로 바꿈 (대화와 시간은 tools/story.py)
+  const box = document.getElementById('chat'), again = document.getElementById('again'), tip = document.getElementById('next');
+  const day = box.innerHTML, talks = [...document.querySelectorAll('.chat template')];
+  const pick = d => {
+    const h = d.getHours() + d.getMinutes() / 60, w = d.getDay();
+    const on = (t, h, w) => t.dataset.days.includes(w) && h >= +t.dataset.from && h < +t.dataset.to;
+    return talks.find(t => on(t, h, w) || on(t, h + 24, (w + 6) % 7));
+  };
+  const two = n => String(n).padStart(2, '0');
+  const fill = () => {
+    const d = new Date(), talk = pick(d), next = new Date(d);
+    box.innerHTML = talk ? talk.innerHTML : day;
+    box.querySelectorAll('time').forEach(t => { t.textContent = two(d.getHours()) + ':' + two(d.getMinutes()); });
+    next.setMinutes(next.getMinutes() < 30 ? 30 : 60, 0, 0);
+    while (pick(next) === talk) next.setMinutes(next.getMinutes() + 30);
+    const h = next.getHours(), part = h < 6 ? '새벽' : h < 10 ? '아침' : h < 12 ? '오전' : h < 18 ? '낮' : h < 21 ? '저녁' : '밤';
+    tip.textContent = `${part} ${h % 12 || 12}시${next.getMinutes() ? ' 반' : ''}에는 다른 얘기를 해요`; tip.hidden = false;
+    return [...box.children];
+  };
+  let rows = fill();
   if (calm) return;                                                // 움직임을 끈 휴대폰: 대화를 처음부터 다 보여 줌
   let i, timer;
   const show = typing => {
@@ -42,7 +61,7 @@
     timer = setTimeout(say, 420 + Math.min(rows[i].lastElementChild.textContent.length * 28, 700));
   };
   const say = () => { clearTimeout(timer); show(false); i++; timer = setTimeout(next, 750); };
-  const start = () => { i = 0; again.hidden = true; rows.forEach(r => { r.classList.add('off'); r.classList.remove('in', 'typing'); }); next(); };
+  const start = () => { i = 0; again.hidden = true; rows = fill(); rows.forEach(r => { r.classList.add('off'); r.classList.remove('in', 'typing'); }); next(); };
   box.addEventListener('click', () => { if (i < rows.length) say(); });   // 누르면 바로 다음 말
   again.addEventListener('click', start);
   rows.forEach(r => r.classList.add('off'));

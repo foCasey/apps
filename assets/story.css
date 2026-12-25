@@ -16,3 +16,5 @@
 .m.typing span{color:transparent;width:52px;height:38px;overflow:hidden;position:relative;white-space:nowrap}.m.typing span:after{content:"";position:absolute;left:14px;top:16px;width:6px;height:6px;border-radius:50%;background:#9aa0b8;box-shadow:9px 0 #9aa0b8,18px 0 #9aa0b8;animation:dots .7s infinite alternate}@keyframes dots{to{opacity:.3}}
 @media(prefers-reduced-motion:reduce){.m.in,.pop,.m.typing span:after{animation:none}}
 .stage .pop.long{text-align:center;text-wrap:balance}
+.m.sys{padding:0;text-align:center;margin:12px 0}.m.sys span{background:#d5d9e8;color:#4a4f68;font-size:13px;border-radius:12px;padding:5px 12px}.m.sys.typing{visibility:hidden}
+.chat:has(#next:not([hidden])) #chat{border-radius:0}#next{margin:0;background:#eceef6;border-top:1px solid #d9dcea;border-radius:0 0 22px 22px;padding:11px 14px 13px;text-align:center;font-size:14px;font-weight:600;color:#555a72}#next[hidden]{display:none}
