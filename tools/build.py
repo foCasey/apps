@@ -5,15 +5,12 @@ from pathlib import Path
 
 import fun
 import notice
+import stage
+import tester
 from story import NAMES, SOUND, chat_html
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://focasey.github.io/apps'
-# 콘솔 > 내부 테스트 > 테스터 > 링크 복사. 비어 있으면 버튼 대신 "준비 중"이 나옴
-JOIN = {
-    'translator': 'https://play.google.com/apps/internaltest/4700053425135885062',
-    'notes': 'https://play.google.com/apps/internaltest/4700174463776410113',
-}
 CONTACT = 'Google Play 스토어의 개발자 연락처'
 # 정식 출시 때 '' 로 바꾸면 검색에 나옴
 NOINDEX = '<meta name="robots" content="noindex">'
@@ -150,20 +147,13 @@ gang = ''.join(f'<svg viewBox="-128 -128 256 236" aria-hidden="true">{FACES[x]}<
 for k, d in APPS.items():
     colors = f"--bg:{d['bg']};--main:{d['main']};--deep:{d['deep']};--tint:{d['tint']}"
     feats = '\n'.join(f'<article>{p}<h3>{t}</h3><p>{x}</p></article>' for t, x, p in d['feats'])
-    join = (f'<a class="btn" href="{h.escape(JOIN[k])}">테스트 참여하기</a>' if JOIN[k]
-            else '<p class="btn off">참여 링크 준비 중</p>')
-    write(f'{k}/index.html', head(d['name'], d['one'], f'{k}/', '../', k, colors, d['a']).replace('</head>', STORY.strip().replace('assets/', '../assets/') + '\n' + FUN_CSS).replace('<body>', f'<body data-fun="{d["a"]}">') + f'''<header><div class="t"><span class="tag">테스트 버전</span><p class="n">{d['name']}</p>{d.get('cry', '')}<h1>{d['line']}</h1><a class="btn" href="#join">테스트 참여하기</a></div><div class="art big" aria-hidden="true"><p class="pop talk-big" hidden></p>{big(d['a'])}</div></header>
+    write(f'{k}/index.html', head(d['name'], d['one'], f'{k}/', '../', k, colors, d['a']).replace('</head>', STORY.strip().replace('assets/', '../assets/') + '\n' + FUN_CSS).replace('<body>', f'<body data-fun="{d["a"]}">') + f'''<header><div class="t">{stage.tag(k)}<p class="n">{d['name']}</p>{d.get('cry', '')}<h1>{d['line']}</h1>{stage.top(k, d)}</div><div class="art big" aria-hidden="true"><p class="pop talk-big" hidden></p>{big(d['a'])}</div></header>
 <main>
 <section class="f">
 {feats}
 </section>
 <section class="p"><h2>{d['priv']}</h2><p>{d['pd']}</p></section>
-<section class="j" id="join"><h2>설치 방법</h2><ol>
-<li><b>이메일 알려 주기</b><span>플레이 스토어에서 쓰는 구글 계정을 초대한 분께 알려 주세요. 이미 알려 주셨으면 다음으로 가세요.</span></li>
-<li><b>초대 수락하기</b><span>아래 버튼을 누르고 같은 계정으로 로그인한 뒤 초대를 수락해 주세요.</span><span class="tip"><b>구글 계정이 여러 개라면</b> 플레이 스토어와 크롬이 같은 계정인지 봐 주세요. 다르면 “항목을 찾을 수 없습니다”가 나올 수 있어요.</span></li>
-<li><b>플레이 스토어에서 설치하기</b><span>처음 켤 때 AI 모델(약 1.1GB)을 받으니 와이파이에서 해 주세요.</span></li></ol>
-{join}
-<dl><dt>필요한 휴대폰</dt><dd>{d['need']}</dd><dt>스토어에 보이는 이름</dt><dd>검토 전에는 <span class="k">{d['pkg']}</span> 로 보일 수 있어요. 맞는 앱이에요.</dd><dt>알아 두세요</dt><dd>{d['extra']}</dd></dl></section>
+{stage.install(k, d)}
 {getattr(fun, d['a'])(FACES[d['a']])}</main>
 <a class="gang" href="../#talk"><span>{gang}</span><b>얘네 단톡방 구경하기</b></a>
 <footer><a href="privacy/">개인정보처리방침</a><span>문의: {CONTACT}</span><span>foCasey</span></footer>
@@ -202,10 +192,17 @@ for k, d in SOON.items():
     write(f'{k}/index.html', page + f'''<header><div class="t"><span class="tag">앱 구상 중…</span><h1>{x['h1']}</h1><p class="say">{x['say']}</p>{x['keys']}<a class="more" href="../">다른 foC 앱 보기</a></div><div class="art">{fun.bubble(x['first'])}{drawing}</div></header>
 {fun.data(x['data'])}''')
 
+# 테스터 신청: 열고 닫기는 tools/stage.py, 글은 tools/tester.py 에 있음
+d = SOON['penguin']
+colors = f"--bg:{d['bg']};--main:{d['main']};--deep:{d['deep']};--tint:{d['tint']}"
+css = FUN_CSS.replace('\n</head>', '\n<link rel="stylesheet" href="../assets/tester.css">\n</head>')
+write('tester/index.html', head('foC 앱 테스터 모집', 'foC 앱을 먼저 써 볼 분을 찾아요', 'tester/', '../', 'penguin', colors, 'penguin').replace('</head>', css)
+      + tester.page(FACES['penguin'], dance(art('penguin')), APPS, gang))
+
 # 공지사항: 글은 tools/notice.py 에 있음. 주소는 앱에서 바로 열리므로 바꾸지 않는다
 write('notice/index.html', head('foC 공지사항', '새 기능과 알려진 문제를 알려 드려요', 'notice/', '../', 'family', icon='foc').replace('href="assets/', 'href="../assets/')
       .replace('story.css', 'notice.css').replace('<style>:root{}</style>\n', '') + notice.page(FACES, gang))
 
 links = '\n'.join(f'<a href="{k}/" style="background:{d["bg"]}"><img src="assets/{d["a"]}-192.png" alt=""><span><b>{d["name"]}</b>{d["one"]}</span></a>' for k, d in APPS.items())
 soon = '\n'.join(f'<a href="{k}/" style="background:{d["bg"]};--c:{d["deep"]}"><img src="assets/{k}-192.png" alt=""><b>{d["name"]}</b></a>' for k, d in SOON.items())
-write('index.html', head('foC 패밀리', '번역도 기록도 휴대폰 안에서 해요', '', '', 'family', icon='foc') + f'<div class="fam"><h1>foC 패밀리</h1><p>휴대폰 속 작은 친구들</p><p class="hint">한번 눌러 보세요</p>{family(FACES)}</div>\n<main class="home">\n{links}\n<a class="news" href="notice/"><b>공지사항</b><span>새 기능과 알려진 문제</span></a>\n{chat_html(FACES)}<h2>앱 구상 중…</h2>\n<div class="trio">\n{soon}\n</div>\n</main>\n<script src="assets/xmas.js"></script>\n<script src="assets/story.js"></script>\n')
+write('index.html', head('foC 패밀리', '번역도 기록도 휴대폰 안에서 해요', '', '', 'family', icon='foc') + f'<div class="fam"><h1>foC 패밀리</h1><p>휴대폰 속 작은 친구들</p><p class="hint">한번 눌러 보세요</p>{family(FACES)}</div>\n<main class="home">\n{links}\n<a class="news" href="notice/"><b>공지사항</b><span>새 기능과 알려진 문제</span></a>\n{stage.ROW}{chat_html(FACES)}<h2>앱 구상 중…</h2>\n<div class="trio">\n{soon}\n</div>\n</main>\n<script src="assets/xmas.js"></script>\n<script src="assets/story.js"></script>\n')

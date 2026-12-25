@@ -19,3 +19,4 @@
 .m.sys{padding:0;text-align:center;margin:12px 0}.m.sys span{background:#d5d9e8;color:#4a4f68;font-size:13px;border-radius:12px;padding:5px 12px}.m.sys.typing{visibility:hidden}
 .chat:has(#next:not([hidden])) #chat{border-radius:0}#next{margin:0;background:#eceef6;border-top:1px solid #d9dcea;border-radius:0 0 22px 22px;padding:11px 14px 13px;text-align:center;font-size:14px;font-weight:600;color:#555a72}#next[hidden]{display:none}
 .home .news{background:#f0f1f6;padding:16px 20px;gap:12px;justify-content:space-between}.home .news b{font-size:18px}.home .news span{color:#4a4d5e}
+.home .join{background:#e9e2fb}
