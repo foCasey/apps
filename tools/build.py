@@ -30,6 +30,12 @@ APPS={
  priv='녹음과 글은 휴대폰 안에만 있어요',pd='녹음, 받아 적기, 번역을 모두 휴대폰 안에서 해요. 인터넷은 언어 팩과 AI 모델을 받을 때만 써요.',
  need='안드로이드 13 이상, 64비트 휴대폰',extra='녹음하기 전에 함께 있는 분들께 먼저 알려 주세요.',pkg='com.foCasey.livenotes')}
 
+# 아직 정해지지 않은 앱: 동물만 먼저 보여 줌. 앱이 정해지면 APPS 로 옮김
+SOON = {
+    'rabbit': dict(name='토끼', bg='#ffe1ea', main='#b8325f', deep='#6d1738', tint='#fff2f6'),
+    'cat': dict(name='고양이', bg='#ffecd6', main='#a8520a', deep='#5f2d04', tint='#fff6ec'),
+    'penguin': dict(name='펭귄', bg='#e9e2fb', main='#6440b8', deep='#371d73', tint='#f5f1fe'),
+}
 MLKIT = '번역{}에 쓰는 Google ML Kit이 기기 정보, 앱 정보, 성능과 오류 같은 사용 정보를 Google에 보낼 수 있습니다. {} 들어가지 않습니다.'
 PRIVACY = {
 'translator': ('화면, 소리, 카메라 내용을 개발자에게 보내지 않습니다. 회원가입과 광고가 없습니다.', [
@@ -122,5 +128,12 @@ for k, d in APPS.items():
 </main>
 ''')
 
+for k, d in SOON.items():
+    colors = f"--bg:{d['bg']};--main:{d['main']};--deep:{d['deep']};--tint:{d['tint']}"
+    page = head(f"foC {d['name']} · 앱 구상 중…", '어떤 앱이 될지 생각하고 있어요', f'{k}/', '../', k, colors, k).replace('<body>', '<body class="soon">')
+    write(f'{k}/index.html', page + f'''<header><div class="t"><span class="tag">앱 구상 중…</span><h1>어떤 앱이 될지<br>생각하고 있어요</h1><p class="say">정해지면 여기에서 알려 드릴게요.</p><a class="btn" href="../">다른 foC 앱 보기</a></div><div class="art" aria-hidden="true">{art(k)}</div></header>
+''')
+
 links = '\n'.join(f'<a href="{k}/" style="background:{d["bg"]}"><img src="assets/{d["a"]}-192.png" alt=""><span><b>{d["name"]}</b>{d["one"]}</span></a>' for k, d in APPS.items())
-write('index.html', head('foC 앱', '번역과 기록을 휴대폰 안에서 하는 foC 앱', '', '', 'translator') + f'<main class="home"><h1>foC 앱</h1>\n{links}\n</main>\n')
+soon = '\n'.join(f'<a href="{k}/" style="background:{d["bg"]};--c:{d["deep"]}"><img src="assets/{k}-192.png" alt=""><b>{d["name"]}</b></a>' for k, d in SOON.items())
+write('index.html', head('foC 앱', '번역과 기록을 휴대폰 안에서 하는 foC 앱', '', '', 'translator') + f'<main class="home"><h1>foC 앱</h1>\n{links}\n<h2>앱 구상 중…</h2>\n<div class="trio">\n{soon}\n</div>\n</main>\n')
