@@ -175,4 +175,4 @@ for k, d in SOON.items():
 links = '\n'.join(f'<a href="{k}/" style="background:{d["bg"]}"><img src="assets/{d["a"]}-192.png" alt=""><span><b>{d["name"]}</b>{d["one"]}</span></a>' for k, d in APPS.items())
 soon = '\n'.join(f'<a href="{k}/" style="background:{d["bg"]};--c:{d["deep"]}"><img src="assets/{k}-192.png" alt=""><b>{d["name"]}</b></a>' for k, d in SOON.items())
 FACES = faces()
-write('index.html', head('foC 패밀리', '번역도 기록도 휴대폰 안에서 해요', '', '', 'family', icon='foc') + f'<div class="fam"><h1>foC 패밀리</h1><p>휴대폰 속 작은 친구들</p><p class="hint">한번 눌러 보세요</p>{family(FACES)}</div>\n{chat_html(FACES)}\n<main class="home">\n{links}\n<h2>앱 구상 중…</h2>\n<div class="trio">\n{soon}\n</div>\n</main>\n<script src="assets/story.js"></script>\n')
+write('index.html', head('foC 패밀리', '번역도 기록도 휴대폰 안에서 해요', '', '', 'family', icon='foc') + f'<div class="fam"><h1>foC 패밀리</h1><p>휴대폰 속 작은 친구들</p><p class="hint">한번 눌러 보세요</p>{family(FACES)}</div>\n<main class="home">\n{links}\n{chat_html(FACES)}<h2>앱 구상 중…</h2>\n<div class="trio">\n{soon}\n</div>\n</main>\n<script src="assets/story.js"></script>\n')

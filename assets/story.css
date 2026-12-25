@@ -5,7 +5,7 @@
 .pop.long{white-space:normal;width:184px;word-break:keep-all}
 @keyframes pop{from{transform:translate(-50%,-70%) scale(.4)}}
 /* 단톡방 */
-.chat{max-width:760px;margin:22px auto 0;padding:0 20px}.chat .top{display:flex;align-items:center;gap:6px;background:#2b2e42;color:#c9cce0;border-radius:22px 22px 0 0;padding:0 18px;height:54px;font-size:16px}.chat .top b{color:#fff}
+.home .chat{margin-top:4px;min-width:0}.home .chat b{font-size:16px;display:inline}.home .chat .m b{font-size:13px;display:block}.chat .top{display:flex;align-items:center;gap:6px;background:#2b2e42;color:#c9cce0;border-radius:22px 22px 0 0;padding:0 18px;height:54px;font-size:16px}.chat .top b{color:#fff}
 .chat button{margin-left:auto;font:600 14px/1 inherit;font-family:inherit;color:#fff;background:#4a4e6b;border:0;border-radius:12px;padding:9px 12px;cursor:pointer}
 #chat{list-style:none;margin:0;padding:14px 14px 18px;height:320px;overflow-y:auto;background:#eceef6;border-radius:0 0 22px 22px;overscroll-behavior:auto;cursor:pointer}
 .m{position:relative;padding-left:52px;margin-top:6px;min-height:20px}.m .av{position:absolute;left:0;top:2px;width:42px;height:42px;border-radius:15px;background:var(--b)}.m b{display:block;font-size:13px;color:#555a72;font-weight:600;margin-bottom:3px;padding-top:4px}
