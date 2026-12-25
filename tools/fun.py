@@ -33,15 +33,21 @@ def bear_parts(svg):
     return svg[:i] + f'<g class="tired">{eyes}</g>' + svg[j:].replace('</svg>', '') .replace('</g>', f'<g class="shade">{svg[i:j]}</g></g>', 1) + '</svg>'
 
 
-def data(x):
-    return f'<script type="application/json" id="fun-data">{json.dumps(x, ensure_ascii=False)}</script>\n<script src="../assets/fun.js"></script>\n'
+def data(x, up='../'):
+    return f'<script type="application/json" id="fun-data">{json.dumps(x, ensure_ascii=False)}</script>\n<script src="{up}assets/fun.js"></script>\n'
 
 
-def bear(face):
-    keys = ''.join(f'<button type="button" data-t="{t}">“{q}”</button>' for q, t in BEAR)
-    return f'''<section class="fun mind"><h2>곰의 속마음 번역기</h2><p>말을 누르면 곰이 속마음까지 번역해요.</p>
-<div class="say-row"><svg viewBox="-128 -128 256 236" aria-hidden="true"><g class="j">{face}</g></svg><p class="talk" role="status">뭐라곰?</p></div>
-<div class="keys">{keys}</div><small>이 기능은 앱에 없습니다. 곰이 말렸습니다.</small></section>
+def bear(face, up='../', got=None):
+    """got: 친구가 보낸 말의 번호 (mind/번호/ 페이지). 번호가 곧 주소라서 BEAR 의 순서를 바꾸지 말고 뒤에만 더한다"""
+    keys = ''.join(f'<button type="button" data-t="{t}" data-n="{n}"{" class=on" if n == got else ""}>“{q}”</button>' for n, (q, t) in enumerate(BEAR, 1))
+    if got:
+        top, talk = f'<h2>“{BEAR[got - 1][0]}”</h2><p>친구가 보낸 말이에요. 곰이 번역했어요.</p>', BEAR[got - 1][1]
+    else:
+        top, talk = '<h2>곰의 속마음 번역기</h2><p>말을 누르면 곰이 속마음까지 번역해요.</p>', '뭐라곰?'
+    return f'''<section class="fun mind" data-up="{up}">{top}
+<div class="say-row"><svg viewBox="-128 -128 256 236" aria-hidden="true"><g class="j">{face}</g></svg><p class="talk" role="status">{talk}</p></div>
+<button type="button" id="send" hidden>친구에게 보내기</button><p id="sent" role="status"></p>
+{'<h3>나도 하나 보내기</h3>' if got else ''}<div class="keys">{keys}</div><small>이 기능은 앱에 없습니다. 곰이 말렸습니다.</small></section>
 '''
 
 

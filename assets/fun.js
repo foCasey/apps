@@ -19,10 +19,19 @@
 
   const run = {
     bear() {
-      const j = $('.mind .j');
+      const j = $('.mind .j'), send = $('#send'), sent = $('#sent');
+      let n = $('.mind .keys .on')?.dataset.n;
+      send.hidden = !n;
+      send.onclick = async () => {                           // 휴대폰의 공유 창을 엶. 없으면 주소를 복사
+        const url = new URL(`${$('.mind').dataset.up}mind/${n}/`, location.href).href;
+        if (navigator.share) { try { await navigator.share({ url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+        try { await navigator.clipboard.writeText(url); sent.textContent = '주소를 복사했어요. 카카오톡에 붙여 넣으세요.'; }
+        catch { sent.textContent = url; }
+      };
       $$('.mind .keys button').forEach(b => b.onclick = () => {
         stop(); $$('.mind .keys .on').forEach(x => x.classList.remove('on')); b.classList.add('on');
-        say('번역하는 중…', true); later(() => { say(b.dataset.t); hop(j); }, 650);
+        say('번역하는 중…', true); send.hidden = true; sent.textContent = '';
+        later(() => { say(b.dataset.t); hop(j); n = b.dataset.n; send.hidden = false; }, 650);
       });
     },
 

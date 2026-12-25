@@ -179,6 +179,18 @@ for k, d in APPS.items():
 </main>
 ''')
 
+# 친구에게 보내는 속마음: 말마다 주소와 미리보기 그림이 하나씩 (그림은 assets/og-mind-번호.png)
+d = APPS['translator']
+for n, (q, t) in enumerate(fun.BEAR, 1):
+    colors = f"--bg:{d['bg']};--main:{d['main']};--deep:{d['deep']};--tint:{d['tint']}"
+    page = head(f'“{q}”', f'곰의 속마음 번역: {t}', f'mind/{n}/', '../../', f'mind-{n}', colors, 'bear')
+    page = page.replace('</head>', FUN_CSS.replace('../', '../../')).replace('<body>', '<body class="got" data-fun="bear">')
+    write(f'mind/{n}/index.html', page + f'''<main>
+{fun.bear(FACES['bear'], '../../', n)}<a class="real" href="../../translator/">곰의 진짜 일은 영상 번역이에요<b>foC 실시간번역 구경하기</b></a>
+</main>
+<a class="gang" href="../../#talk"><span>{gang}</span><b>얘네 단톡방 구경하기</b></a>
+{fun.data({}, '../../')}''')
+
 for k, d in SOON.items():
     colors = f"--bg:{d['bg']};--main:{d['main']};--deep:{d['deep']};--tint:{d['tint']}"
     x = fun.SOON_FUN[k]
