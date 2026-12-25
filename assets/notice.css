@@ -1,0 +1,14 @@
+/* 공지사항 */
+body{--bg:#ffe9a8;--deep:#1b1d2a;--main:#1b1d2a;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+body[data-app=translator]{--bg:#dfe5ff;--deep:#1c2a6e;--main:#3f5bdc}body[data-app=notes]{--bg:#d3f1e9;--deep:#07473f;--main:#0c7a6b}
+header{display:flex;justify-content:space-between;align-items:flex-end;text-align:left;gap:12px;padding:30px max(20px,calc(50vw - 340px)) 0}header>div:first-child{padding-bottom:24px}header h1{margin:0}header p{font-weight:600;margin-top:4px}
+.peep{display:flex;flex:none;margin-bottom:-26px}.peep svg{width:92px;display:block;overflow:visible}.peep .bear+.frog{margin-left:-20px}body[data-app=notes] .peep .bear,body[data-app=translator] .peep .frog{display:none}
+main{flex:1;width:100%;max-width:720px;margin:0 auto;padding:18px 20px 44px}
+.pick{display:flex;gap:8px}.pick[hidden]{display:none}.pick button{flex:1;font:700 16px/1.2 "Pretendard Variable",sans-serif;color:#1b1d2a;background:#eceef3;border:0;border-radius:14px;padding:14px 4px;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}.pick button[aria-pressed=true]{background:var(--main);color:#fff}.pick button:focus-visible{outline:3px solid #111;outline-offset:3px}
+#posts{list-style:none;margin:6px 0 0;padding:0}#posts li{padding:22px 0;border-bottom:1px solid #dfe2ea}#posts li[hidden]{display:none}#posts li:last-child{border:0}
+.meta{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700}.app{display:inline-flex;align-items:center;gap:6px}.app svg{width:26px;overflow:visible}.meta time{margin-left:auto;font-weight:500;color:#5a5e70;white-space:nowrap}
+.kind{border-radius:8px;padding:2px 9px;white-space:nowrap}.new{background:#dff3e4;color:#14592d}.bug{background:#ffe3dc;color:#8f2411}.info{background:#e8eaf1;color:#3a3e52}
+#posts h2{font-size:20px;line-height:1.35;margin:9px 0 4px;letter-spacing:-.02em}#posts h2+p{color:#3f4253}
+#none{text-align:center;color:#5a5e70;font-size:18px;font-weight:600;padding:64px 0}#none[hidden]{display:none}
+.gang{display:block;text-align:center;background:#ffe9a8;color:#1b1d2a;text-decoration:none;padding:26px 20px 28px}.gang span{display:flex;justify-content:center}.gang svg{width:62px;margin:0 -4px;overflow:visible}.gang b{display:block;font-size:20px;margin-top:10px;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:380px){.peep svg{width:76px}.peep{margin-bottom:-20px}}

@@ -4,6 +4,7 @@ import html as h
 from pathlib import Path
 
 import fun
+import notice
 from story import NAMES, SOUND, chat_html
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -201,6 +202,10 @@ for k, d in SOON.items():
     write(f'{k}/index.html', page + f'''<header><div class="t"><span class="tag">앱 구상 중…</span><h1>{x['h1']}</h1><p class="say">{x['say']}</p>{x['keys']}<a class="more" href="../">다른 foC 앱 보기</a></div><div class="art">{fun.bubble(x['first'])}{drawing}</div></header>
 {fun.data(x['data'])}''')
 
+# 공지사항: 글은 tools/notice.py 에 있음. 주소는 앱에서 바로 열리므로 바꾸지 않는다
+write('notice/index.html', head('foC 공지사항', '새 기능과 알려진 문제를 알려 드려요', 'notice/', '../', 'family', icon='foc').replace('href="assets/', 'href="../assets/')
+      .replace('story.css', 'notice.css').replace('<style>:root{}</style>\n', '') + notice.page(FACES, gang))
+
 links = '\n'.join(f'<a href="{k}/" style="background:{d["bg"]}"><img src="assets/{d["a"]}-192.png" alt=""><span><b>{d["name"]}</b>{d["one"]}</span></a>' for k, d in APPS.items())
 soon = '\n'.join(f'<a href="{k}/" style="background:{d["bg"]};--c:{d["deep"]}"><img src="assets/{k}-192.png" alt=""><b>{d["name"]}</b></a>' for k, d in SOON.items())
-write('index.html', head('foC 패밀리', '번역도 기록도 휴대폰 안에서 해요', '', '', 'family', icon='foc') + f'<div class="fam"><h1>foC 패밀리</h1><p>휴대폰 속 작은 친구들</p><p class="hint">한번 눌러 보세요</p>{family(FACES)}</div>\n<main class="home">\n{links}\n{chat_html(FACES)}<h2>앱 구상 중…</h2>\n<div class="trio">\n{soon}\n</div>\n</main>\n<script src="assets/xmas.js"></script>\n<script src="assets/story.js"></script>\n')
+write('index.html', head('foC 패밀리', '번역도 기록도 휴대폰 안에서 해요', '', '', 'family', icon='foc') + f'<div class="fam"><h1>foC 패밀리</h1><p>휴대폰 속 작은 친구들</p><p class="hint">한번 눌러 보세요</p>{family(FACES)}</div>\n<main class="home">\n{links}\n<a class="news" href="notice/"><b>공지사항</b><span>새 기능과 알려진 문제</span></a>\n{chat_html(FACES)}<h2>앱 구상 중…</h2>\n<div class="trio">\n{soon}\n</div>\n</main>\n<script src="assets/xmas.js"></script>\n<script src="assets/story.js"></script>\n')
