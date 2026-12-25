@@ -3,6 +3,7 @@ import re
 import html as h
 from pathlib import Path
 
+import fun
 from story import NAMES, SOUND, chat_html
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -128,6 +129,10 @@ def family(face):
     return f'<div class="stage"><svg viewBox="0 0 800 262" role="group" aria-label="춤추는 foC 다섯 친구">{out}</svg></div>'
 
 
+FACES = faces()
+FUN_CSS = '<link rel="stylesheet" href="../assets/fun.css">\n</head>'
+
+
 def write(path, text):
     f = ROOT / path
     f.parent.mkdir(parents=True, exist_ok=True)
@@ -139,7 +144,7 @@ for k, d in APPS.items():
     feats = '\n'.join(f'<article>{p}<h3>{t}</h3><p>{x}</p></article>' for t, x, p in d['feats'])
     join = (f'<a class="btn" href="{h.escape(JOIN[k])}">테스트 참여하기</a>' if JOIN[k]
             else '<p class="btn off">참여 링크 준비 중</p>')
-    write(f'{k}/index.html', head(d['name'], d['one'], f'{k}/', '../', k, colors, d['a']) + f'''<header><div class="t"><span class="tag">테스트 버전</span><p class="n">{d['name']}</p>{d.get('cry', '')}<h1>{d['line']}</h1><a class="btn" href="#join">테스트 참여하기</a></div><div class="art" aria-hidden="true">{art(d['a'])}</div></header>
+    write(f'{k}/index.html', head(d['name'], d['one'], f'{k}/', '../', k, colors, d['a']).replace('</head>', FUN_CSS).replace('<body>', f'<body data-fun="{d["a"]}">') + f'''<header><div class="t"><span class="tag">테스트 버전</span><p class="n">{d['name']}</p>{d.get('cry', '')}<h1>{d['line']}</h1><a class="btn" href="#join">테스트 참여하기</a></div><div class="art" aria-hidden="true">{art(d['a'])}</div></header>
 <main>
 <section class="f">
 {feats}
@@ -151,9 +156,9 @@ for k, d in APPS.items():
 <li><b>플레이 스토어에서 설치하기</b><span>처음 켤 때 AI 모델(약 1.1GB)을 받으니 와이파이에서 해 주세요.</span></li></ol>
 {join}
 <dl><dt>필요한 휴대폰</dt><dd>{d['need']}</dd><dt>스토어에 보이는 이름</dt><dd>검토 전에는 <span class="k">{d['pkg']}</span> 로 보일 수 있어요. 맞는 앱이에요.</dd><dt>알아 두세요</dt><dd>{d['extra']}</dd></dl></section>
-</main>
+{getattr(fun, d['a'])(FACES[d['a']])}</main>
 <footer><a href="privacy/">개인정보처리방침</a><span>문의: {CONTACT}</span><span>foCasey</span></footer>
-''')
+{fun.data(fun.FROG if d['a'] == 'frog' else {})}''')
     intro, parts = PRIVACY[k]
     parts = parts + [('어린이', ['앱은 어린이의 정보를 따로 수집하지 않습니다.']),
                      ('변경과 문의', ['이 방침이 바뀌면 이 페이지와 앱 업데이트로 알립니다.', f'문의: {CONTACT}'])]
@@ -168,11 +173,14 @@ for k, d in APPS.items():
 
 for k, d in SOON.items():
     colors = f"--bg:{d['bg']};--main:{d['main']};--deep:{d['deep']};--tint:{d['tint']}"
-    page = head(f"foC {d['name']} · 앱 구상 중…", '어떤 앱이 될지 생각하고 있어요', f'{k}/', '../', k, colors, k).replace('<body>', '<body class="soon">')
-    write(f'{k}/index.html', page + f'''<header><div class="t"><span class="tag">앱 구상 중…</span><h1>어떤 앱이 될지<br>생각하고 있어요</h1><p class="say">정해지면 여기에서 알려 드릴게요.</p><a class="btn" href="../">다른 foC 앱 보기</a></div><div class="art" aria-hidden="true">{dance(art(k))}</div></header>
-''')
+    x = fun.SOON_FUN[k]
+    story = STORY.strip().replace('assets/', '../assets/') + '\n' + FUN_CSS
+    page = head(f"foC {d['name']} · 앱 구상 중…", '어떤 앱이 될지 생각하고 있어요', f'{k}/', '../', k, colors, k)
+    page = page.replace('</head>', story).replace('<body>', f'<body class="soon" data-fun="{k}">')
+    drawing = dance(fun.cat_parts(art(k)) if k == 'cat' else art(k)).replace('<g class="d r">', '<g class="j"><g class="d r">').replace('</g></svg>', '</g></g></svg>')
+    write(f'{k}/index.html', page + f'''<header><div class="t"><span class="tag">앱 구상 중…</span><h1>{x['h1']}</h1><p class="say">{x['say']}</p>{x['keys']}<a class="more" href="../">다른 foC 앱 보기</a></div><div class="art">{fun.bubble(x['first'])}{drawing}</div></header>
+{fun.data(x['data'])}''')
 
 links = '\n'.join(f'<a href="{k}/" style="background:{d["bg"]}"><img src="assets/{d["a"]}-192.png" alt=""><span><b>{d["name"]}</b>{d["one"]}</span></a>' for k, d in APPS.items())
 soon = '\n'.join(f'<a href="{k}/" style="background:{d["bg"]};--c:{d["deep"]}"><img src="assets/{k}-192.png" alt=""><b>{d["name"]}</b></a>' for k, d in SOON.items())
-FACES = faces()
 write('index.html', head('foC 패밀리', '번역도 기록도 휴대폰 안에서 해요', '', '', 'family', icon='foc') + f'<div class="fam"><h1>foC 패밀리</h1><p>휴대폰 속 작은 친구들</p><p class="hint">한번 눌러 보세요</p>{family(FACES)}</div>\n<main class="home">\n{links}\n{chat_html(FACES)}<h2>앱 구상 중…</h2>\n<div class="trio">\n{soon}\n</div>\n</main>\n<script src="assets/story.js"></script>\n')
