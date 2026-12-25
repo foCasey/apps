@@ -6,7 +6,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://focasey.github.io/apps'
 # 콘솔 > 내부 테스트 > 테스터 > 링크 복사. 비어 있으면 버튼 대신 "준비 중"이 나옴
-JOIN = {'translator': '', 'notes': ''}
+JOIN = {
+    'translator': 'https://play.google.com/apps/internaltest/4700053425135885062',
+    'notes': 'https://play.google.com/apps/internaltest/4700174463776410113',
+}
 CONTACT = 'Google Play 스토어의 개발자 연락처'
 # 정식 출시 때 '' 로 바꾸면 검색에 나옴
 NOINDEX = '<meta name="robots" content="noindex">'
