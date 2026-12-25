@@ -34,7 +34,7 @@ def bear_parts(svg):
 
 
 def data(x, up='../'):
-    return f'<script type="application/json" id="fun-data">{json.dumps(x, ensure_ascii=False)}</script>\n<script src="{up}assets/fun.js"></script>\n'
+    return f'<script type="application/json" id="fun-data">{json.dumps(x, ensure_ascii=False)}</script>\n<script src="{up}assets/xmas.js"></script>\n<script src="{up}assets/fun.js"></script>\n'
 
 
 def bear(face, up='../', got=None):

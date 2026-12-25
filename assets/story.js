@@ -5,12 +5,13 @@
   let pop, hide, frogs = 0;
   const cry = f => {
     const who = f.dataset.k;
-    frogs = who === 'frog' ? Math.min(frogs + 1, 6) : 0;          // 개구리는 누를수록 길어짐
+    const gift = f.dataset.xmas && (f.gift = !f.gift) && f.dataset.xmas;   // 크리스마스 말과 원래 소리를 번갈아
+    if (!gift) frogs = who === 'frog' ? Math.min(frogs + 1, 6) : 0;          // 개구리는 누를수록 길어짐
     pop?.remove(); clearTimeout(hide);
     pop = document.createElement('div');
-    pop.className = 'pop' + (frogs > 3 ? ' long' : '');
+    pop.className = 'pop' + (frogs > 3 || gift ? ' long' : '');
     pop.setAttribute('role', 'status');
-    pop.textContent = who === 'frog' ? '기록기록'.concat(' 기록기록'.repeat(frogs - 1)) + '!' : f.dataset.s;
+    pop.textContent = gift ? gift : who === 'frog' ? '기록기록'.concat(' 기록기록'.repeat(frogs - 1)) + '!' : f.dataset.s;
     stage.append(pop);
     const s = stage.getBoundingClientRect(), half = pop.offsetWidth / 2;
     const x = f.dataset.x / 800 * s.width, y = f.getBoundingClientRect().top - s.top - 8;   // 머리 바로 위
@@ -19,7 +20,7 @@
     if (!calm) f.querySelector('.j').animate(
       [{ transform: 'none' }, { transform: 'scale(1.12,.84)', offset: .18 }, { transform: 'translateY(-44px) scale(.94,1.1)', offset: .5 }, { transform: 'scale(1.1,.88)', offset: .82 }, { transform: 'none' }],
       { duration: 460, easing: 'ease-in-out' });
-    hide = setTimeout(() => { pop.remove(); frogs = 0; }, 1700);
+    hide = setTimeout(() => { pop.remove(); frogs = 0; }, gift ? 2600 : 1700);
   };
   stage.querySelectorAll('.f').forEach(f => {
     f.addEventListener('click', () => cry(f));

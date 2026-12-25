@@ -15,3 +15,4 @@
 .m.off{display:none}.m.in{animation:up .28s cubic-bezier(.3,1.4,.5,1)}@keyframes up{from{transform:translateY(14px) scale(.94);opacity:0}}
 .m.typing span{color:transparent;width:52px;height:38px;overflow:hidden;position:relative;white-space:nowrap}.m.typing span:after{content:"";position:absolute;left:14px;top:16px;width:6px;height:6px;border-radius:50%;background:#9aa0b8;box-shadow:9px 0 #9aa0b8,18px 0 #9aa0b8;animation:dots .7s infinite alternate}@keyframes dots{to{opacity:.3}}
 @media(prefers-reduced-motion:reduce){.m.in,.pop,.m.typing span:after{animation:none}}
+.stage .pop.long{text-align:center;text-wrap:balance}
