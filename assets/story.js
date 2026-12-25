@@ -33,21 +33,27 @@
   const pick = d => {
     const h = d.getHours() + d.getMinutes() / 60, w = d.getDay();
     const on = (t, h, w) => t.dataset.days.includes(w) && h >= +t.dataset.from && h < +t.dataset.to;
-    return talks.find(t => on(t, h, w) || on(t, h + 24, (w + 6) % 7));
+    return talks.find(t => on(t, h, w) || on(t, h + 24, (w + 6) % 7))?.dataset.slot;     // 지금 시간의 칸 번호
   };
   const two = n => String(n).padStart(2, '0');
+  let turn = 0;
   const fill = () => {
-    const d = new Date(), talk = pick(d), next = new Date(d);
-    box.innerHTML = talk ? talk.innerHTML : day;
+    const d = new Date(), slot = pick(d), next = new Date(d), some = talks.filter(t => t.dataset.slot === slot);
+    box.innerHTML = some.length ? some[((some[0].dataset.days.length > 1 ? d.getDate() : 0) + turn) % some.length].innerHTML : day;   // 날마다 다른 것부터. 그날만 하는 얘기는 항상 먼저
+    again.textContent = some.length > 1 ? '다른 얘기 보기' : '다시 보기';
     box.querySelectorAll('time').forEach(t => { t.textContent = two(d.getHours()) + ':' + two(d.getMinutes()); });
     next.setMinutes(next.getMinutes() < 30 ? 30 : 60, 0, 0);
-    while (pick(next) === talk) next.setMinutes(next.getMinutes() + 30);
+    while (pick(next) === slot) next.setMinutes(next.getMinutes() + 30);
     const h = next.getHours(), part = h < 6 ? '새벽' : h < 10 ? '아침' : h < 12 ? '오전' : h < 18 ? '낮' : h < 21 ? '저녁' : '밤';
     tip.textContent = `${part} ${h % 12 || 12}시${next.getMinutes() ? ' 반' : ''}에는 다른 얘기를 해요`; tip.hidden = false;
     return [...box.children];
   };
   let rows = fill();
-  if (calm) return;                                                // 움직임을 끈 휴대폰: 대화를 처음부터 다 보여 줌
+  if (calm) {                                                       // 움직임을 끈 휴대폰: 대화를 처음부터 다 보여 줌
+    again.hidden = false;
+    again.onclick = () => { turn++; fill(); box.scrollTop = 0; };
+    return;
+  }
   let i, timer;
   const show = typing => {
     const r = rows[i];
@@ -63,7 +69,7 @@
   const say = () => { clearTimeout(timer); show(false); i++; timer = setTimeout(next, 750); };
   const start = () => { i = 0; again.hidden = true; rows = fill(); rows.forEach(r => { r.classList.add('off'); r.classList.remove('in', 'typing'); }); next(); };
   box.addEventListener('click', () => { if (i < rows.length) say(); });   // 누르면 바로 다음 말
-  again.addEventListener('click', start);
+  again.addEventListener('click', () => { turn++; start(); });
   rows.forEach(r => r.classList.add('off'));
   new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); start(); } }, { threshold: .3 }).observe(box);
 })();
