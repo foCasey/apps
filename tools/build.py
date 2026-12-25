@@ -136,4 +136,4 @@ for k, d in SOON.items():
 
 links = '\n'.join(f'<a href="{k}/" style="background:{d["bg"]}"><img src="assets/{d["a"]}-192.png" alt=""><span><b>{d["name"]}</b>{d["one"]}</span></a>' for k, d in APPS.items())
 soon = '\n'.join(f'<a href="{k}/" style="background:{d["bg"]};--c:{d["deep"]}"><img src="assets/{k}-192.png" alt=""><b>{d["name"]}</b></a>' for k, d in SOON.items())
-write('index.html', head('foC 앱', '번역과 기록을 휴대폰 안에서 하는 foC 앱', '', '', 'translator') + f'<main class="home"><h1>foC 앱</h1>\n{links}\n<h2>앱 구상 중…</h2>\n<div class="trio">\n{soon}\n</div>\n</main>\n')
+write('index.html', head('foC 패밀리', '번역도 기록도 휴대폰 안에서 해요', '', '', 'family') + f'<main class="home"><h1>foC 패밀리</h1>\n{links}\n<h2>앱 구상 중…</h2>\n<div class="trio">\n{soon}\n</div>\n</main>\n')
