@@ -138,7 +138,17 @@ def big(k):
     return dance(svg).replace('<g class="d r">', '<g class="face">')
 
 
+def home(path, text):
+    """첫 페이지가 아닌 모든 페이지의 오른쪽 위에 첫 페이지로 가는 다섯 친구"""
+    up = '../' * path.count('/')
+    white = ' white' if 'class="doc"' in text or 'class="got"' in text else ''
+    link = f'<nav class="back{white}"><a href="{up}"><span>{gang}</span><b>우리 집으로</b></a></nav>\n'
+    return re.sub(r'(<body[^>]*>\n)', lambda m: m[1] + link, text, count=1)
+
+
 def write(path, text):
+    if path not in ('index.html', '../index.html'):
+        text = home(path, text)
     f = ROOT / path
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(text + '</body>\n</html>\n', encoding='utf-8')
