@@ -27,7 +27,7 @@ def page(face, art, apps, gang):
         if gets:
             return header('정식 버전이 나왔어요', '면접은<br>끝났습니다', '이제 그냥 받으시면 됩니다', gets, art) + end
         return header('테스터 모집', '면접장을<br>청소 중입니다', '지금은 테스터를 모집하지 않아요', '', art) + end
-    invited = ' '.join(f'<a href="../{k}/#join">{apps[k]["name"][4:]} 설치</a>' for k in stage.STAGE)
+    invited = ' '.join(f'<a href="../{k}/#join">{apps[k]["name"][4:]} 받기</a>' for k in stage.STAGE)
     pick = ''.join(f'<a href="../{k}/" style="background:{apps[k]["bg"]}"><img src="../assets/{apps[k]["a"]}-192.png" alt=""><span><b>{apps[k]["name"]}</b>{apps[k]["one"]}<small>{apps[k]["need"]}</small></span></a>' for k in stage.RECRUIT)
     out = f'<section class="j now"><h2>이미 나온 앱</h2>{gets}</section>\n' if gets else ''
     return header('테스터 모집', '이번엔 제가<br>면접관입니다', 'foC 앱을 먼저 써 볼 분을 찾아요', f'{apply()}<p class="old">이미 초대받으셨나요?<span>{invited}</span></p>', art) + f'''<main>

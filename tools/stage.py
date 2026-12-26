@@ -34,8 +34,8 @@ def tag(k):
 def top(k, d):
     """맨 위 큰 버튼"""
     if k in RECRUIT:
-        return '<a class="btn" href="../tester/">테스터 신청하기</a><p class="old">이미 초대받으셨나요?<span><a href="#join">설치 방법 보기</a></span></p>'
-    return store(d) if k in OPEN else '<a class="btn" href="#join">테스트 참여하기</a>'
+        return '<a class="btn" href="../tester/">테스터 신청하기</a><p class="old">이미 초대받으셨나요?<span><a href="#join">테스터 앱 받기</a></span></p>'
+    return store(d) if k in OPEN else '<a class="btn" href="#join">테스터 앱 받기</a>'
 
 
 def install(k, d):
@@ -46,12 +46,12 @@ def install(k, d):
         return f'''<section class="j" id="join"><h2>받기</h2>
 {store(d)}
 {need}<dt>처음 켤 때</dt><dd>AI 모델(약 1.1GB)을 받으니 와이파이에서 해 주세요.</dd><dt>알아 두세요</dt><dd>{d['extra']}</dd></dl></section>'''
-    first = ('<li><b>테스터 신청하기</b><span>이미 초대받으셨으면 <b class="in">2번부터</b> 하세요. 처음이면 <a href="../tester/">테스터 신청</a>을 먼저 해 주세요.</span></li>' if k in RECRUIT
-             else '<li><b>이메일 알려 주기</b><span>플레이 스토어에서 쓰는 구글 계정을 초대한 분께 알려 주세요. 이미 알려 주셨으면 다음으로 가세요.</span></li>')
-    join = f'<a class="btn" href="{JOIN[k]}">초대 수락하기</a>' if JOIN[k] else '<p class="btn off">참여 링크 준비 중</p>'
-    return f'''<section class="j" id="join"><h2>설치 방법</h2><ol>
-{first}
-<li><b>초대 수락하기</b><span>아래 버튼을 누르고 같은 계정으로 로그인한 뒤 초대를 수락해 주세요. 초대받은 계정에서만 열려요.</span><span class="tip"><b>구글 계정이 여러 개라면</b> 플레이 스토어와 크롬이 같은 계정인지 봐 주세요. 다르면 “항목을 찾을 수 없습니다”가 나올 수 있어요.</span><span class="tip"><b>같은 계정인데도 안 되면</b> 하루쯤 뒤에 다시 해 보세요. 초대가 반영되는 데 시간이 걸릴 수 있어요.</span></li>
+    first = ('<b>아직 신청 전이신가요?</b> <a href="../tester/">테스터 신청</a>을 먼저 해 주세요. 등록 메일을 받으신 뒤에 받을 수 있어요.' if k in RECRUIT
+             else '<b>아직 초대받지 않으셨나요?</b> 플레이 스토어에서 쓰는 구글 계정을 초대한 분께 먼저 알려 주세요.')
+    join = f'<a class="btn" href="{JOIN[k]}">테스터 앱 받으러 가기</a>' if JOIN[k] else '<p class="btn off">참여 링크 준비 중</p>'
+    return f'''<section class="j" id="join"><h2>테스터 앱 받기</h2><p class="yet">{first}</p><ol>
+<li><b>버튼 누르기</b><span>휴대폰에서 눌러 주세요. 등록된 구글 계정에서만 열려요.</span>{join}</li>
+<li><b>구글 화면에서 참여하기</b><span>“초대 수락” 같은 참여 버튼을 누르면 플레이 스토어로 가는 링크가 나와요.</span></li>
 <li><b>플레이 스토어에서 설치하기</b><span>{wifi}</span></li></ol>
-{join}
+<div class="help"><h3>안 될 때는</h3><p><b>“항목을 찾을 수 없습니다”가 나오면</b> 플레이 스토어와 크롬이 등록된 계정인지 봐 주세요. 구글 계정이 여러 개면 다를 수 있어요.</p><p><b>같은 계정인데도 안 되면</b> 하루쯤 뒤에 다시 해 보세요. 등록이 반영되는 데 시간이 걸릴 수 있어요.</p></div>
 {need}<dt>스토어에 보이는 이름</dt><dd>검토 전에는 <span class="k">{d['pkg']}</span> 로 보일 수 있어요. 맞는 앱이에요.</dd><dt>알아 두세요</dt><dd>{d['extra']}</dd></dl></section>'''
