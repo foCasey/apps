@@ -3,7 +3,7 @@
 - 앱: 노트 · 번역 · 모두   - 종류: 새 기능 · 알려진 문제 · 안내   - 날짜: 2026-12-26 처럼
 - 순서는 날짜로 저절로 맞춰짐(최신이 위). 같은 날이면 여기서 위에 적은 글이 위.
 - 누구나 보는 페이지다. Casey 가 확인한 것만 올리고, 이름 · 연락처는 적지 않는다.
-- 주소 /Apps/notice/ 와 ?app=notes · ?app=translator 는 앱에서 바로 열리므로 바꾸지 않는다.
+- 주소 /apps/notice/ 와 ?app=notes · ?app=translator 는 앱에서 바로 열리므로 바꾸지 않는다.
 """
 import html as h
 from datetime import date

@@ -9,8 +9,8 @@ import stage
 import tester
 from story import NAMES, SOUND, chat_html
 
-ROOT = Path(__file__).resolve().parent.parent
-SITE = 'https://focasey.github.io/Apps'
+ROOT = Path(__file__).resolve().parent.parent / 'apps'   # 페이지는 모두 apps/ 안에 (주소가 /apps/ 라서)
+SITE = 'https://focasey.github.io/apps'
 CONTACT = 'Google Play 스토어의 개발자 연락처'
 # 정식 출시 때 '' 로 바꾸면 검색에 나옴
 NOINDEX = '<meta name="robots" content="noindex">'
@@ -206,3 +206,26 @@ write('notice/index.html', head('foC 공지사항', '새 기능과 알려진 문
 links = '\n'.join(f'<a href="{k}/" style="background:{d["bg"]}"><img src="assets/{d["a"]}-192.png" alt=""><span><b>{d["name"]}</b>{d["one"]}</span></a>' for k, d in APPS.items())
 soon = '\n'.join(f'<a href="{k}/" style="background:{d["bg"]};--c:{d["deep"]}"><img src="assets/{k}-192.png" alt=""><b>{d["name"]}</b></a>' for k, d in SOON.items())
 write('index.html', head('foC 패밀리', '번역도 기록도 휴대폰 안에서 해요', '', '', 'family', icon='foc') + f'<div class="fam"><h1>foC 패밀리</h1><p>휴대폰 속 작은 친구들</p><p class="hint">한번 눌러 보세요</p>{family(FACES)}</div>\n<main class="home">\n{links}\n<a class="news" href="notice/"><b>공지사항</b><span>새 기능과 알려진 문제</span></a>\n{stage.ROW}{chat_html(FACES)}<h2>앱 구상 중…</h2>\n<div class="trio">\n{soon}\n</div>\n</main>\n<script src="assets/xmas.js"></script>\n<script src="assets/story.js"></script>\n')
+
+# 첫 주소(focasey.github.io)로 온 사람을 apps/ 로 보냄. 미리보기는 앱 소개 첫 페이지와 같음
+write('../index.html', f'''<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>foC 패밀리</title>
+<meta name="description" content="번역도 기록도 휴대폰 안에서 해요">
+{NOINDEX}
+<meta http-equiv="refresh" content="0;url=apps/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="foC 패밀리">
+<meta property="og:description" content="번역도 기록도 휴대폰 안에서 해요">
+<meta property="og:url" content="{SITE}/">
+<meta property="og:image" content="{SITE}/assets/og-family.png">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="800">
+<link rel="icon" href="apps/assets/foc-192.png">
+</head>
+<body>
+<p><a href="apps/">foC 앱 보러 가기</a></p>
+''')
