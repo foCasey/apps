@@ -19,5 +19,5 @@ foC 앱의 소개 · 설치 안내 · 개인정보처리방침. GitHub Pages 로
 - 의견 설문지: 앱마다 하나. 바꾸거나 새 앱의 것을 더할 때는 `tools/feedback.py` 의 `FORM` 을 고치고 `python3 tools/build.py`(사본은 질문 번호가 같음). 받은 의견은 이 저장소에 넣지 않는다.
 - 앱의 단계: `tools/stage.py` 의 `STAGE` 를 `초대만` · `모집` · `출시` 로 바꾸고 `python3 tools/build.py`. 버튼 · 설치 방법 · 신청 페이지가 함께 바뀐다. `모집` 은 `FORM`(구글 설문지 주소)이 있어야 하고, `출시` 는 로그인하지 않고 스토어 페이지가 열리는 것을 확인한 뒤에 바꾼다. 신청 내용은 이 저장소에 넣지 않는다.
 - 구상 중인 앱이 정해지면 `build.py` 의 `SOON` 에서 빼고 `APPS` 에 넣는다.
-- 개인정보처리방침을 고치면 앱 안의 글도 함께 맞춘다.
+- 개인정보처리방침은 이 저장소에만 둔다(앱은 페이지를 열기만 한다). 앱이 다루는 정보가 바뀌면 방침과 시행일을 먼저 고치고, 그 뒤에 앱을 올린다.
 - 글꼴: [Pretendard](https://github.com/orioncactus/pretendard) (SIL Open Font License 1.1, 라이선스는 `apps/assets/font/LICENSE.txt`)
