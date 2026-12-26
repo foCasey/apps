@@ -9,7 +9,7 @@ foC 앱의 소개 · 설치 안내 · 개인정보처리방침 · 공지사항 �
 3. **적지 않을 것**: 이름 · 이메일 · 전화번호, 테스터 이야기, 플레이 콘솔 일, 키 · 서버 정보, 앱 소스. 메모와 커밋 메시지도 같다. 필요한 내용이 이 때문에 빠지면 사용자에게 말한다.
 4. HTML 은 직접 고치지 않는다. `tools/` 를 고치고 `python3 tools/build.py` 를 돌린다.
 5. 방문 기록을 모으지 않는다. 신청 내용은 구글 설문지로만 받는다.
-6. `/apps/notice/`(`?app=notes` · `?app=translator`)와 `/apps/notes/privacy/` · `/apps/translator/privacy/` 는 앱과 스토어에서 열리므로 바꾸지 않는다. **저장소 이름이나 `apps` 폴더 이름을 바꾸면 이 주소가 끊긴다**(12-26 에 한 번 끊김).
+6. `/apps/notice/`(`?app=notes` · `?app=translator`)와 `/apps/feedback/`(같은 `?app=`), `/apps/notes/privacy/` · `/apps/translator/privacy/` 는 앱과 스토어에서 열리므로 바꾸지 않는다. **저장소 이름이나 `apps` 폴더 이름을 바꾸면 이 주소가 끊긴다**(12-26 에 한 번 끊김).
 7. 공지 글은 사용자가 확인한 것만 올린다. 개인정보처리방침을 고치면 앱 안의 글도 맞춘다(앱은 그 앱 저장소에서).
 
 ## 문서

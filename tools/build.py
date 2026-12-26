@@ -3,6 +3,7 @@ import re
 import html as h
 from pathlib import Path
 
+import feedback
 import fun
 import notice
 import stage
@@ -202,6 +203,10 @@ write('tester/index.html', head('foC 앱 테스터 모집', 'foC 앱을 먼저 �
 # 공지사항: 글은 tools/notice.py 에 있음. 주소는 앱에서 바로 열리므로 바꾸지 않는다
 write('notice/index.html', head('foC 공지사항', '새 기능과 알려진 문제를 알려 드려요', 'notice/', '../', 'family', icon='foc').replace('href="assets/', 'href="../assets/')
       .replace('story.css', 'notice.css').replace('<style>:root{}</style>\n', '') + notice.page(FACES, gang))
+
+# 의견 보내기: 설문지 주소는 tools/feedback.py 에 있음. 주소는 앱에서 바로 열리므로 바꾸지 않는다
+write('feedback/index.html', head('foC 앱 의견 보내기', '불편한 점이나 바라는 점을 들려주세요', 'feedback/', '../', 'family', '--main:#3f5bdc', icon='foc').replace('href="assets/', 'href="../assets/')
+      .replace('story.css', 'notice.css') + feedback.page(FACES, APPS, gang))
 
 links = '\n'.join(f'<a href="{k}/" style="background:{d["bg"]}"><img src="assets/{d["a"]}-192.png" alt=""><span><b>{d["name"]}</b>{d["one"]}</span></a>' for k, d in APPS.items())
 soon = '\n'.join(f'<a href="{k}/" style="background:{d["bg"]};--c:{d["deep"]}"><img src="assets/{k}-192.png" alt=""><b>{d["name"]}</b></a>' for k, d in SOON.items())
