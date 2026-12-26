@@ -23,6 +23,7 @@ APPS={
   ('음성번역','자막이 없는 영상은 소리를 듣고 번역해요.','''<div class="tv voice"><i class="hill"></i><span class="wave">'''+''.join(f'<i style="height:{h}px"></i>' for h in [10,20,34,22,44,30,16,38,26,12,30,18,8])+'''</span><b class="win">만나서 반가워요.</b></div>'''),
   ('번역렌즈','카메라로 비추면 글자 자리에 번역과 발음이 떠요.','''<div class="tv lens"><span class="sign"><s>出口</s><em>출구<small>데구치</small></em></span></div>''')],
  priv='번역은 휴대폰 안에서 해요',pd='화면과 소리를 휴대폰 밖으로 보내지 않아요. 외부 AI 번역은 직접 고를 때만 써요.',
+ miss=('가끔은 잘못 알아들어요','휴대폰 속 작은 AI가 읽고, 듣고, 번역해요. 흐린 자막이나 빠른 말, 시끄러운 소리에서는 잘못 읽거나 틀리게 번역할 수 있어요.','중요한 내용은 꼭 원문을 확인해 주세요.'),
  need='안드로이드 8 이상, 64비트 휴대폰',extra='넷플릭스처럼 캡처를 막는 앱에서는 번역되지 않아요.',pkg='com.foCasey.livetranslator'),
 'notes':dict(name='foC 실시간노트',a='frog',bg='#d3f1e9',main='#0c7a6b',deep='#07473f',tint='#e9f8f4',
  cry='<p class="cry">개굴개굴 말고, 기록기록.</p>', line='회의를 녹음하고<br>받아 적고 번역까지',one='회의를 녹음하고 받아 적고 번역까지 해요',
@@ -30,6 +31,7 @@ APPS={
   ('받아 적기','말하는 동안 글로 바뀌어요.','''<div class="tv note"><p>Let\'s move the meeting to Friday.</p><p>Friday works for me.</p><p class="now">I will send the</p></div>'''),
   ('번역','받아 적은 문장 아래에 우리말 번역이 나와요.','''<div class="tv note"><p>Let\'s move the meeting to Friday.<em>회의를 금요일로 옮기죠.</em></p><p>Friday works for me.<em>저는 금요일 괜찮아요.</em></p></div>''')],
  priv='녹음과 글은 휴대폰 안에만 있어요',pd='녹음, 받아 적기, 번역을 모두 휴대폰 안에서 해요. 인터넷은 주로 언어 팩과 AI 모델을 받을 때 써요. 구글 번역 도구가 오류 같은 사용 정보를 보낼 수 있지만, 녹음과 글은 들어가지 않아요.',
+ miss=('가끔은 잘못 받아 적어요','휴대폰 속 작은 AI가 듣고, 적고, 번역해요. 소리가 작거나 여러 명이 한꺼번에 말하면 잘못 적거나 틀리게 번역할 수 있어요.','중요한 결정은 꼭 녹음을 다시 듣고 확인해 주세요.'),
  need='안드로이드 13 이상, 64비트 휴대폰',extra='녹음하기 전에 함께 있는 분들께 먼저 알려 주세요.',pkg='com.foCasey.livenotes')}
 
 # 아직 정해지지 않은 앱: 동물만 먼저 보여 줌. 앱이 정해지면 APPS 로 옮김
@@ -164,6 +166,7 @@ for k, d in APPS.items():
 {feats}
 </section>
 <section class="p"><h2>{d['priv']}</h2><p>{d['pd']}</p></section>
+<section class="miss"><svg viewBox="-128 -128 256 236" aria-hidden="true">{FACES[d['a']]}</svg><div><h2>{d['miss'][0]}</h2><p>{d['miss'][1]}</p><p><b>{d['miss'][2]}</b></p></div></section>
 {stage.install(k, d)}
 {getattr(fun, d['a'])(FACES[d['a']])}</main>
 <a class="gang" href="../#talk"><span>{gang}</span><b>얘네 단톡방 구경하기</b></a>
