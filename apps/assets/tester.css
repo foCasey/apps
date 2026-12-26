@@ -1,6 +1,7 @@
 /* 테스터 신청 */
 .say{font-size:18px;font-weight:600;margin-top:10px}.ask{padding:40px 20px 0}.ask[hidden]{display:none}.ask .keys{min-height:112px;align-content:start}.ask .keys .btn{margin:0;width:100%}.ask .talk{text-wrap:balance;font-size:20px}.ask+.j{padding-top:20px}
-.t .btn+.btn{margin-top:10px}.old{margin-top:14px;font-size:16px;color:var(--deep)}.old span{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px}.old a,.undo a{color:var(--main);font-weight:700;display:inline-block;padding:6px 0}
+.t .btn+.btn{margin-top:10px}.undo a{color:var(--main);font-weight:700;display:inline-block;padding:6px 0}
 .ask .keys a:not(.btn){flex:1 1 130px;background:var(--main);color:#fff;font-weight:700;text-align:center;text-decoration:none;border-radius:14px;padding:12px 8px}
 .undo{margin-top:26px;border:2px solid var(--bg);border-radius:22px;padding:18px 20px}.undo h3{font-size:18px}.undo p{margin-top:6px;color:#4a4d5e}.undo .wink{color:var(--deep);font-weight:600}.undo a{margin-top:6px}.now{padding-top:20px}.now+.j{padding-top:20px}
-@media(min-width:760px){.old span{justify-content:flex-start}.t .btn+.btn{margin-left:10px}}
+@media(min-width:760px){.t .btn+.btn{margin-left:10px}}
+.pick{padding-bottom:0}.pick a{display:flex;gap:16px;align-items:center;border-radius:22px;padding:16px;margin-top:14px;color:#1b1d2a;text-decoration:none}.pick img{width:72px;height:72px;border-radius:18px;flex:none}.pick b{display:block;font-size:18px}.pick small{display:block;font-size:14px;color:#4a4d5e;margin-top:2px}
