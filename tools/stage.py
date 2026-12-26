@@ -2,9 +2,11 @@
 
 # 초대만: 초대한 분만 테스트 | 모집: 테스터 신청도 받음 (FORM 필요) | 출시: 누구나 스토어에서 받음
 # '출시' 는 로그인하지 않은 상태에서 스토어 페이지가 열리는 것을 확인한 뒤에만 바꾼다
-STAGE = {'translator': '초대만', 'notes': '초대만'}
-# 구글 설문지 > 보내기 > 링크
-FORM = ''
+STAGE = {'translator': '모집', 'notes': '모집'}
+# 구글 설문지 주소. 고치기 · 철회하기 링크는 이대로 씀
+FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSdjC2zKGBLyk0B94ypiMrL9Ci04PDF2Bs8MJkfiI6WmCPpprQ/viewform'
+# 신청 버튼: 첫 질문의 "네, 신청할게요"가 미리 골라짐. 설문지에서 그 선택지의 글을 바꾸면 여기도 바꾼다
+APPLY = FORM + '?usp=pp_url&amp;entry.1738487997=%EB%84%A4,+%EC%8B%A0%EC%B2%AD%ED%95%A0%EA%B2%8C%EC%9A%94'
 # 콘솔 > 내부 테스트 > 테스터 > 링크 복사. 비어 있으면 버튼 대신 "준비 중"이 나옴
 JOIN = {
     'translator': 'https://play.google.com/apps/internaltest/4700053425135885062',

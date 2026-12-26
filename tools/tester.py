@@ -13,7 +13,7 @@ ASK = [
 
 
 def apply():
-    return f'<a class="btn" href="{stage.FORM}">테스터 신청하기</a>'
+    return f'<a class="btn" href="{stage.APPLY}">테스터 신청하기</a>'
 
 
 def header(tag, h1, say, more, art):
@@ -39,7 +39,7 @@ def page(face, art, apps, gang):
 <li><b>14일 동안 써 보기</b><span>매일 쓰지 않아도 괜찮아요. 지우지만 말아 주세요. 이상한 점은 알려 주시면 고칠게요.</span></li></ol>
 {apply()}
 <div class="undo"><h3>마음이 바뀌셨나요?</h3><p>같은 계정으로 설문지를 다시 열면 고치거나 철회할 수 있어요. 철회하셔도 이유를 묻거나 연락드리지 않아요.</p><p class="wink">“괜찮습니다. 저도 자주 떨어져 봐서 압니다.” 펭귄</p><a href="{stage.FORM}">신청 고치기 · 철회하기</a></div>
-<dl><dt>받는 정보</dt><dd>구글 이메일, 써 보고 싶은 앱, 휴대폰 종류, 안드로이드 버전, 14일 동안 둘 수 있는지. 이름과 전화번호는 받지 않아요.</dd><dt>쓰는 곳</dt><dd>테스터로 등록하고 결과를 알려 드릴 때만 써요. 구글 설문지와 플레이 콘솔에 저장돼요.</dd><dt>지우는 때</dt><dd>테스트가 끝나면 지워요. 철회한 신청은 5일 안에, 등록되지 않은 신청은 결과를 알려 드린 뒤 5일 안에 지워요. 구글 백업에는 최대 6개월 남을 수 있어요.</dd><dt>신청할 수 있는 분</dt><dd>만 14세 이상, 안드로이드 휴대폰을 쓰는 분</dd></dl></section>
+<dl><dt>받는 정보</dt><dd>구글 이메일, 신청 또는 철회, 써 보고 싶은 앱. 이름과 전화번호는 받지 않아요.</dd><dt>쓰는 곳</dt><dd>테스터로 등록하고 결과를 알려 드릴 때만 써요. 구글 설문지와 플레이 콘솔에 저장돼요.</dd><dt>지우는 때</dt><dd>테스트가 끝나면 지워요. 철회한 신청은 5일 안에, 등록되지 않은 신청은 결과를 알려 드린 뒤 5일 안에 지워요. 구글 백업에는 최대 6개월 남을 수 있어요.</dd><dt>신청할 수 있는 분</dt><dd>만 14세 이상, 안드로이드 휴대폰을 쓰는 분</dd></dl></section>
 </main>
 {end}<script type="application/json" id="ask-data">{json.dumps(ASK, ensure_ascii=False)}</script>
 <script src="../assets/tester.js"></script>
