@@ -20,7 +20,7 @@ OPEN = [k for k, s in STAGE.items() if s == '출시']
 if RECRUIT and not FORM.startswith(('https://docs.google.com/forms/', 'https://forms.gle/')):
     raise SystemExit('모집하려면 stage.py 의 FORM 에 구글 설문지 주소가 있어야 합니다')
 
-ROW = '<a class="news join" href="tester/"><b>테스터 모집</b><span>펭귄이 면접 봐요</span></a>\n' if RECRUIT else ''
+ROW = '<a href="tester/"><b>테스터 모집</b><span>펭귄이 면접 봐요</span></a>\n' if RECRUIT else ''
 
 
 def store(d, text='플레이 스토어에서 받기'):
