@@ -1,6 +1,6 @@
 # foC 앱 소개 페이지
 
-foC 앱의 소개 · 설치 안내 · 개인정보처리방침. GitHub Pages 로 보여 준다: https://focasey.github.io/apps/
+foC 앱의 소개 · 설치 안내 · 개인정보처리방침. GitHub Pages 로 보여 준다: https://focasey.github.io/Apps/
 
 | 페이지 | 주소 |
 |---|---|

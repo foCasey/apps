@@ -10,7 +10,7 @@ import tester
 from story import NAMES, SOUND, chat_html
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = 'https://focasey.github.io/apps'
+SITE = 'https://focasey.github.io/Apps'
 CONTACT = 'Google Play 스토어의 개발자 연락처'
 # 정식 출시 때 '' 로 바꾸면 검색에 나옴
 NOINDEX = '<meta name="robots" content="noindex">'
